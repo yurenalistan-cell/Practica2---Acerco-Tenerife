@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <div>
+            <ul class="flex justify-end gap-3 mt-2 mr-2">
+                <li><img src="Logos/bandera_01.png" alt=""></li>
+                <li><img src="Logos/bandera_02.png" alt=""></li>
+                <li><img src="Logos/bandera_03.png" alt=""></li>
+                <li><img src="Logos/bandera_04.png" alt=""></li>
+                <li><img src="Logos/bandera_05.png" alt=""></li>
+                <li><img src="Logos/bandera_06.png" alt=""></li>
+                <li><img src="Logos/bandera_07.png" alt=""></li>
+                <li><img src="Logos/bandera_09.png" alt=""></li>
+                <li><img src="Logos/bandera_10.png" alt=""></li>
+                <li><img src="Logos/bandera_11.png" alt=""></li>
+                <li><img src="Logos/bandera_12.png" alt=""></li>
+                <li><img src="Logos/bandera_15.png" alt=""></li>
+                <li><img src="Logos/bandera_16.png" alt=""></li>
+            </ul>
+            <div class="flex justify-between mt-2">
+                <!-- logotipo de la empresa -->
+                <div>
+                    <img src="Logos/logo.png" alt="" />
+                </div>
+                <!-- telefono y menu de navegador -->
+                <div class="flex flex-col gap-y-8 items-end"></div>
+                <!-- telefono -->
+                <div class="flex items-center gap-3">
+                    <img class="bg-gray-400 rounded-full w-[50px]" src="Logos/tel.png" alt="Telefono">
+                    <span class="text-3xl text-white bg-red-700 rounded-md-3 px-3 py-1">922257070 y
+                        639316910</span>
+                </div>
+                <!-- Menu navegador -->
+                <!-- ul>(li>a)*10 -->
+                <ul class="flex">
+                    <li><a class="px-4 py-2 text-bold hover:bg-red-700 hover:text-white text-2xl" href="">inicio</a>
+                    </li>
+                    <li><a class="px-4 py-2 text-bold hover:bg-red-700 hover:text-white text-2xl" href="">venta</a>
+                    </li>
+                    <li><a class="px-4 py-2 text-bold hover:bg-red-700 hover:text-white text-2xl" href="">Alquilar</a>
+                    </li>
+                    <li><a class="px-4 py-2 text-bold hover:bg-red-700 hover:text-white text-2xl"
+                            href="">promociones</a></li>
+                    <li><a class="px-4 py-2 text-bold hover:bg-red-700 hover:text-white text-2xl" href="">bancarios</a>
+                    </li>
+                    <li><a class="px-4 py-2 text-bold hover:bg-red-700 hover:text-white text-2xl" href="">inversion</a>
+                    </li>
+                    <li><a class="px-4 py-2 text-bold hover:bg-red-700 hover:text-white text-2xl" href="">Alertas</a>
+                    </li>
+                    <li><a class="px-4 py-2 text-bold hover:bg-red-700 hover:text-white text-2xl" href="">contacto</a>
+                    </li>
+                    <li><a class="px-4 py-2 text-bold hover:bg-red-700 hover:text-white text-2xl" href="">Empleo</a>
+                    </li>
+                    <li><a class="px-4 py-2 text-bold hover:bg-red-700 hover:text-white text-2xl" href="">publica tu
+                            inmueble</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <section>
+        <article class="bg-[url(/imagen/1_l.jpg)] bg-cover bg-center h-[800px]">
+            <div class="flex flex-col items-center pt-[120PX]">
+                <h1 class="text-3xl font-bold text-center text-white text-shadow-lg/30">Más cerca de ti, si necesitas
+                    comprar, vender o alquilar: ¡llámanos !</h1>
+                <form action="" class="flex items-center bg-gray-400 w-3/4 p-2">
+                    <button id="dropdownCheckboxButton" data-dropdown-toggle="dropdownDefaultCheckbox"
+                        class="font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center"
+                        type="button">tipos de propiedad <svg class="w-2.5 h-2.5 ms-3" aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="m1 1 4 4 4-4" />
+                        </svg>
+                    </button>
+
+                    <!-- Dropdown menu -->
+                    <div id="dropdownDefaultCheckbox"
+                        class="z-10 hidden w-48 bg-white divide-y divide-gray-100 rounded-lg shadow-sm dark:bg-gray-700 dark:divide-gray-600">
+                        <ul class="p-3 space-y-3 text-sm text-gray-700 dark:text-gray-200"
+                            aria-labelledby="dropdownCheckboxButton">
+                            <li>
+                                <div class="flex items-center">
+                                    <input id="checkbox-item-1" type="checkbox" value=""
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500">
+                                    <label for="checkbox-item-1"
+                                        class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">todas
+                                    </label>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="flex items-center">
+                                    <input checked id="checkbox-item-2" type="checkbox" value=""
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500">
+                                    <label for="checkbox-item-2"
+                                        class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Casa rustica
+                                    </label>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="flex items-center">
+                                    <input id="checkbox-item-3" type="checkbox" value=""
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500">
+                                    <label for="checkbox-item-3"
+                                        class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">casa charlet
+                                    </label>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <input type="text" name="ubicacion" id="" placeholder="Escribe donde buscas">
+                    <input type="number" name="desde" id="" placeholder="Precio desde" min="0" step="10000">
+                    <input type="number" name="hasta" id="" placeholder="Precio hasta">
+                    <button type="reset" class="bg-white px-5 py-3">Borrar</button>
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+        </article>
+        <article class="flex flex-col items-center">
+            <!-- Listado de propiedades -->
+            <h2 class="text-center text-3xl my-3">Propiedades</h2>
+            <div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-4 lg:gap-x-3">
+                <!-- ficha 1 -->
+                <div class="flex flex-col h-[320px] relative">
+                    <div class="bg-red-700 text-white font-bold text-center text-2xl">Venta 80.000€</div>
+                    <div class="h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover" src="imagen/propiedades/venta 110.jpg">
+                    </div>
+                    <p>Terreno rural en El Rosario situado en la zona de La Esperanza, Sup. Parcela 5968m2.</p>
+                    <div class="w-full absolute bottom-0 border-t-3 border-red-800">
+                        <div class="flex justify-end">
+                            <a href="">+info</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- ficha 2 -->
+                <div class="flex flex-col h-[320px] relative">
+                    <div class="bg-red-700 text-white font-bold text-center text-2xl">Venta 170.000€</div>
+                    <div class="h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover" src="imagen/propiedades/venta 170.jpg">
+                    </div>
+                    <p>Local comercial en San Cristobal de La Laguna situado en la zona de La Cuesta, Superficie
+                        Construida 234m2.</p>
+                    <div class="w-full absolute bottom-0 border-t-3 border-red-800">
+                        <div class="flex justify-end">
+                            <a href="">+info</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- ficha 3 -->
+                <div class="flex flex-col h-[320px] relative">
+                    <div class="bg-red-700 text-white font-bold text-center text-2xl">Venta 260.000€</div>
+                    <div class="h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover" src="imagen/propiedades/venta 260.jpg">
+                    </div>
+                    <p>Edificio en San Cristobal de La Laguna - Zona Valle Guerra, Superficie Construida 167m2, 4
+                        Habitaciones, 2 Baños,...></p>
+                    <div class="w-full absolute bottom-0 border-t-3 border-red-800">
+                        <div class="flex justify-end">
+                            <a href="">+info</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- ficha 4 -->
+                <div class="flex flex-col h-[320px] relative">
+                    <div class="bg-red-700 text-white font-bold text-center text-2xl">Venta 220.000€</div>
+                    <div class="h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover" src="imagen/propiedades/venta 410.jpg">
+                    </div>
+                    <p>Adosado sauzal</p>
+                    <div class="w-full absolute bottom-0 border-t-3 border-red-800">
+                        <div class="flex justify-end">
+                            <a href="">+info</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- ficha 5 -->
+                <div class="flex flex-col h-[320px] relative">
+                    <div class="bg-red-700 text-white font-bold text-center text-2xl">Venta 160.000€</div>
+                    <div class="h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover" src="imagen/propiedades/venta 548.jpg">
+                    </div>
+                    <p>Casa rural 242m2</p>
+                    <div class="w-full absolute bottom-0 border-t-3 border-red-800">
+                        <div class="flex justify-end">
+                            <a href="">+info</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- ficha 6 -->
+                <div class="flex flex-col h-[320px] relative">
+                    <div class="bg-red-700 text-white font-bold text-center text-2xl">Venta 240.000€</div>
+                    <div class="h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover" src="imagen/propiedades/venta 69.jpg">
+                    </div>
+                    <p>Local comercial 1500m2</p>
+                    <div class="w-full absolute bottom-0 border-t-3 border-red-800">
+                        <div class="flex justify-end">
+                            <a href="">+info</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- ficha 7 -->
+                <div class="flex flex-col h-[320px] relative">
+                    <div class="bg-red-700 text-white font-bold text-center text-2xl">Venta 242.000€</div>
+                    <div class="h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover" src="imagen/propiedades/venta 80.jpg">
+                    </div>
+                    <p>Terreno villa orotava</p>
+                    <div class="w-full absolute bottom-0 border-t-3 border-red-800">
+                        <div class="flex justify-end">
+                            <a href="">+info</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- ficha 8 -->
+                <div class="flex flex-col h-[320px] relative">
+                    <div class="bg-red-700 text-white font-bold text-center text-2xl">Venta 160.000€
+                    </div>
+                    <div>
+                        <div class="h-48 overflow-hidden">
+                            <img class="w-full h-full object-cover" src="imagen/propiedades/alquiler 1600.jpg">
+                        </div>
+                        <p>Local comercial villa de adeje</p>
+                        <div class="w-full absolute bottom-0 border-t-3 border-red-800">
+                            <div class="flex justify-end">
+                                <a href="">+info</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </article>
+        <article class="container mx-auto p-3">
+            <iframe class="w-full"
+                src=" https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.646705214426!2d-16.306461325434164!3d28.460064591893513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xc41cd039e0f092d%3A0x5ad276b84faddca!2sInmobiliaria%20Acerco%20Tenerife%2C%20CentroCredit!5e0!3m2!1ses!2ses!4v1751618141203!5m2!1ses!2ses"
+                height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>"
+        </article>
+        <footer class="flex bg-gray-300">
+            <div class="w-1/3">
+                <ul class="w-full flex flex-col divide-y divide-gray-600 gap-y-3 p-3">
+                    <li class="py-2 pl-3"><a href="">Inicio</a></li>
+                    <li class="py-2 pl-3"><a href="">Venta</a></li>
+                    <li class="py-2 pl-3"><a href="">Alquilar</a></li>
+                    <li class="py-2 pl-3"><a href="">promociones</a></li>
+                    <li class="py-2 pl-3"><a href="">Bancario</a></li>
+                    <li class="py-2 pl-3"><a href="">Inversion</a></li>
+                    <li class="py-2 pl-3"><a href="">Empresa</a></li>
+                    <li class="py-2 pl-3"><a href="">Alertas</a></li>
+                    <li class="py-2 pl-3"><a href="">Politica privacidad</a></li>
+                    <li class="py-2 pl-3"><a href="">aviso legal</a></li>
+                    <li class="py-2 pl-3"><a href="">Empleo</a></li>
+                    <li class="py-2 pl-3"><a href="">publica tu inmueble</a></li>
+                    <li class="py-2 pl-3"><a href="">Política de cookies</a></li>
+                </ul>
+            </div>
+            <div class="w-1/3">
+                <div class="flex">
+                    <div class="flex-2 flex-col>">
+                        <h3 class="text-2xl w-4/5">ACERCO TENERIFE(INMOBILIARIA CENTROCREDIT)</h3>
+                        <ul class="w-6/8">
+                            <ul>
+                                <li><a href="">info@acercotenerife.es</a></li>
+                                <li><a href="">https://www.centrocredit.com</a></li>
+                                <li><a href="">922257070 y 639316910</a></li>
+                                <li><a href="">644 401 375</a></li>
+                                <li>C/ VOLCÁN PICO VIEJO Nº3 (zona Decathlon) San Cristóbal de La Laguna 38108 (Santa
+                                    Cruz de Tenerife)</li>
+                            </ul>
+                    </div>
+                    <div>
+                        <img class="w-48 " src="Logos/logo.png" alt="" />
+
+                        </ul>
+                    </div>
+                </div>
+                <div class="w-2/3"><img src="imagen/propiedades/venta 548.jpg" alt=""></div>
+            </div>
+
+
+            <div class="w-1/3">
+                <div class="bg-red-700 rounded-md box-shadow">
+                    <h2>Contacto</h2>
+                    <form action="" class="flex flex-col gap-y-3 p-3">
+                        <input type="text" name="nombre" id="nombre" placeholder="Nombre (*)">
+                        <input type="email" name="email" id="email" required placeholder="Email (*)">
+                        <input type="tel" name="tel" id="tel" required placeholder="tel (*)">
+                        <textarea name="comentario" id="comentario" cols="30" rows=8 style="resize: none;"
+                            placeholder="descripcion(*)"></textarea>
+                        <input type="checkbox" name="" id="">
+                        <p>Al pulsar el botón “ENVIAR” usted confirma que ha leído, entiende y acepta las condiciones de
+                            la Política de Privacidad expuestas y enlazadas situadas en este ENLACE</p>
+                        <div class="flex justify-end">
+                            <button class="bg-white py-2 px-4 w-24">Enviar</button>
+                        </div>
+                    </form>
+                    </article>
+                </div>
+            </div>
+        </footer>
+    </section>
+</body>
+
+</html>

@@ -1,0 +1,293 @@
+#modulo-cabecera-1 {
+    overflow: visible;
+}
+#idio:hover {
+    cursor:pointer;
+}
+
+#header-bloqueidiomas ul {
+    flex-wrap: wrap;
+}
+
+#header-bloqueidiomas ul  li {
+    margin: 5px 5px;
+}
+
+#header-logo {
+    align-items: center;
+}
+
+#header-logo * {
+    height: 100%;
+    max-height: 110px;
+}
+
+#header-bloquemenu {
+    box-sizing: border-box;
+    margin-left: auto;
+    padding-left: 15px;
+}
+
+#header-bloquetfno {
+    align-items: center;
+    flex-direction: column;
+}
+
+#header-bloquetfno a {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color2);
+    font-size: 24px;
+}
+
+#header-bloquetfno img {
+    margin-right: 10px;
+    background-color: #00000050;
+    padding: 2px;
+    box-sizing: border-box;
+    border-radius: 70%;
+}
+
+#border {
+    padding: 7px 15px;
+    background-color: var(--background2);
+    border-radius: 8px;
+}
+
+#texto-telefono {
+    color: var(--color1);
+    background-color: var(--background1);
+    font-size: 14px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#header-bloquemenu nav {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color4);
+}
+
+#header-bloquemenu nav ul {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#header-bloquemenu nav li {
+    position: relative;
+    padding: 10px 15px;
+    background-color: var(--background1);
+    color: var(--color1);
+}
+
+#header-bloquemenu nav li:hover {
+    background-color: var(--background2);
+    color: var(--color2);
+}
+
+#header-bloquemenu nav li.activa {
+    background-color: var(--background2);
+    color: var(--color2);
+}
+
+#header-bloquemenu nav ul.header-submenuContenedo {
+    display: none;
+    justify-content: center;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 55;
+    padding: 0 20px 20px 20px;
+    background-color: var(--background2);
+    color: var(--color2);
+}
+
+#header-bloquemenu nav ul.header-submenuContenedo li {
+    background-color: var(--background2);
+    color: var(--color2);
+}
+
+#header-bloquemenu nav li:hover ul.header-submenuContenedo {
+    display: flex;
+}
+
+#header-bloquemenu nav li:last-child ul.header-submenuContenedo {
+    left: initial;
+    right: 0;
+    transform: initial;
+    padding-right: 0;
+    justify-content: flex-end;
+}
+
+#header-bloquemenu nav ul.header-submenuContenedo li {
+    text-align: center;
+}
+
+#header-bloque2 {
+    background-color: var(--background1);
+}
+
+@media (max-width: 960px)
+{
+
+    #header-bloque2 {
+        flex-direction: column;
+    }
+
+    #header-logo {
+        justify-content: center;
+    }
+
+    #header-bloquemenu {
+        margin-top: 10px;
+        margin-left: initial;
+        align-items: center;
+        padding-left: 0;
+    }
+
+    #header-bloquetfno {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        position: static;
+    }
+
+    #header-bloquetfno a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 10px;
+    }
+
+    #texto-telefono {
+        font-size: 8px;
+        text-align: center;
+    }
+
+    #header-bloquemenu nav ul {
+        justify-content: center;
+    }
+}
+
+.sticky {
+    flex-direction: column !important;
+    top: 0;
+    z-index:59 !important;
+    width: 100%;
+    border-bottom: 1px solid hsla(0,0%,0%,0.2);
+    -webkit-box-shadow: 0 2px 6px 0px hsla(0,0%,0%,0.2);
+    -moz-box-shadow: 0 2px 6px 0px hsla(0,0%,0%,0.2);
+    box-shadow: 0 2px 6px 0px hsla(0,0%,0%,0.2);
+}
+
+.sticky #header-bloquetfno a {
+    flex-direction: column !important;
+}
+
+@media (max-width: 900px)
+{
+
+    #header-bloquetfno {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        border-bottom: 1px solid var(--color1);
+        margin-bottom: initial;
+    }
+    #header-bloquetfno a {
+        width: 100%;
+        align-items: center;
+        justify-content: flex-end;
+    }
+    #texto-telefono {
+        font-size: 8px;
+        text-align: center;
+        width: 100%;
+    }
+
+    #header-bloquemenu nav {
+        position: relative;
+        width: 100%;
+        min-height: 2em;
+    }
+
+    #header-bloquemenu nav::before {
+        box-sizing: border-box;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        content: 'Menu';
+        background-color: var(--background2);
+        color: var(--color2);
+        width: 100%;
+        height: 2em;
+        padding: 10px 15px;
+        text-align: center;
+        border-bottom: 1px solid var(--color2);
+    }
+
+    #header-bloquemenu nav ul {
+        position: relative;
+        top: 2em;
+        margin-bottom: 2em;
+        flex-direction: column;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .2s ease-out;
+    }
+
+    #header-bloquemenu nav li {
+        box-sizing: border-box;
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    #header-bloquemenu nav li.menuPrincipalCabecera {
+        border-bottom: 1px solid var(--color1);
+    }
+
+    #header-bloquemenu nav li:last-child {
+        border-bottom: initial;
+    }
+
+    #header-bloquemenu nav.xvisible ul {
+        max-height: 100%;
+        transition: max-height .4s ease-in;
+    }
+
+    #header-bloquemenu nav ul.header-submenuContenedo {
+        position: initial;
+    }
+
+    #header-bloquemenu nav li:hover ul.header-submenuContenedo {
+        display: none;
+    }
+
+    #header-bloquemenu nav li ul.header-submenuContenedo {
+        box-sizing: border-box;
+        display: none;
+        transform: initial;
+        width: 100%;
+        padding-top: 20px;
+        margin-bottom: initial;
+    }
+
+    #header-bloquemenu nav li:last-child ul.header-submenuContenedo {
+        padding-right: 20px;
+    }
+
+    #header-bloquemenu nav li.tmpActive {
+        background-color: var(--background2);
+        color: var(--color2);
+    }
+}

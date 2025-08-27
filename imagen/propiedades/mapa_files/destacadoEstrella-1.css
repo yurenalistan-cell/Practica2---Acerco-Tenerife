@@ -1,0 +1,128 @@
+#slider-bloque-estrella {
+    position: absolute;
+    bottom: 12%;
+    right: 3%;
+    z-index: 50;
+}
+
+#slider-bloque-estrella #slider-estrella-felchas {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+}
+
+#slider-bloque-estrella:hover #slider-estrella-felchas,
+#slider-estrella-felchas:hover {
+    display: block;
+}
+
+
+#slider-bloque-estrella article {
+    width: 320px;
+    height: 180px;
+    /*border: 10px solid #ffffffb3;*/
+}
+
+#slider-bloque-estrella .titulo1,
+#slider-bloque-estrella .precio1 {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 15px 20px;
+    font-size: 16px;
+    background-color: var(--background2-78);
+    color: var(--color2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#slider-bloque-estrella .titulo1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#slider-bloque-estrella .precio1 {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+#slider-estrella-masdatos {
+    display: none;
+    box-sizing: border-box;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 5px 10px;
+    background-color: #fff;
+    border: 1px dashed #ddd;
+    transition: .5s;
+}
+
+#slider-estrella-masdatos ul {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    color: var(--colorTextos2);
+}
+
+#slider-bloque-estrella .bloque-icono-name-valor1 {
+    padding: 5px 0;
+    border-bottom: 1px dashed #ddd;
+}
+
+#slider-bloque-estrella .bloque-icono-name-valor1:last-child {
+    border-bottom: 0;
+}
+
+#slider-bloque-estrella:hover #slider-estrella-masdatos {
+    display: flex;
+}
+
+#slider-bloque-estrella .propiedad {
+    cursor: pointer;
+}
+
+#slider-bloque-estrella .flechaprev,
+#slider-bloque-estrella .flechanext {
+    opacity: 0;
+    transition: all .3s ease;
+}
+
+#slider-bloque-estrella article:hover .flechaprev,
+#slider-bloque-estrella article:hover .flechanext {
+    opacity: 1;
+}
+
+#slider-bloque-estrella article:hover .flechaprev {
+    left: 15px;
+}
+
+#slider-bloque-estrella article:hover .flechanext {
+    right: 15px;
+}
+
+#slider-bloque-estrella .fotopropiedad::after {
+    bottom: 15px;
+    left: 15px;
+}
+
+@media (max-width: 1399px) {
+
+    #slider-bloque-estrella {
+        right: 60px;
+        bottom: 15%;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    #modulo-slider-1 #modulo-slider-2 #modulo-slider-3 #modulo-slider-4 #modulo-slider-5 #slider-bloque-estrella {
+        display: none;
+    }
+
+}

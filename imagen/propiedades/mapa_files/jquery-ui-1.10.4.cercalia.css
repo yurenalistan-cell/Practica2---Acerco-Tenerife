@@ -1,0 +1,859 @@
+@CHARSET "ISO-8859-1";
+
+/*************************************
+ MODIFICACIONES DE LOS ESTILOS DE jQUERY UI
+ 
+ Segun los colores escojidos por el theme roller este archivo tiene que modificarse (colores e imagenes) 
+ 
+ Indice de modificaciones del css básico de jQuery UI:
+ 	1. Sprites de imagenes Cercalia 
+ 	2. Cercalia Básicos
+ 		2.1. Map
+ 		2.2. Popups 
+ 		2.3. Label
+ 		2.4. Controles
+ 		2.5. Control ZoomSlider
+ 		2.6. Control Zoom
+ 		2.7. Control RotateNorth
+ 		2.8. Control Full Screen
+ 		2.9. Controls Barra Superior
+ 		2.10. Control DragControl
+ 		2.11. Control DrawControl
+ 		2.12. Control CleanControl
+ 		2.13. Control MeasureControl
+ 		2.14. Control MeteoControl
+ 		2.15. Interficie grafica API
+ 		2.16. LayerSwitcher
+ 		2.17. Traffic Switch
+ 		2.18. Traffic Predicted Dialog
+ 		2.19. Context Menu (boton derecho)
+ 	3. Cercalia Widgets
+ 		3.1. Widgets de Rutas
+ 		3.2. Widget de Overlay
+ 		3.3. Widget de PoiList
+ 		3.4. Widget de PoiMap
+ 		3.5. Widget de PoiProximity
+ 		3.6. Widget de PoiSuggest
+ 		3.7. Widget de MainMenu
+ 		3.8. Widget de Routing Report
+ 	
+Estilo: cercalia_red
+**************************************/
+
+/* 1. Sprites de imagenes Cercalia:
+ * 		- Añadir al span las clases base: "ui-icon cercalia-icon" (iconos Normales) o "ui-icon cercalia-big-icon" (para los iconos Grandes) o "ui-icon cercalia-report" (para los iconos de report)
+ * 		- Añadir la clase del icono: "cercalia-icon-<type>"	(iconos Normales) o "cercalia-big-icon-<type>" (para los iconos Grandes)
+ * 		- Los iconos normales tambie pueden ser del tipo marker: "cercalia-marker-icon-<type>"
+ *
+ * Modificar estas imagenes segun el theme roller especificado
+ */
+ 
+.cercalia-big-icon { height: 36px; width: 36px; }
+.ui-state-default .cercalia-big-icon { background-image: url("images/cercalia-big-icons_ffffff.png"); }
+.ui-state-active .cercalia-big-icon	 { background-image: url("images/cercalia-big-icons_ffffff.png"); }
+.ui-state-hover .cercalia-big-icon	 { background-image: url("images/cercalia-big-icons_ffffff.png"); }
+
+.cercalia-icon { height: 16px; width: 16px; background-image: url("images/cercalia-icons-f15543.png"); }
+.cercalia-icon,
+.ui-widget-content .cercalia-icon { background-image: url("images/cercalia-icons-f15543.png"); }
+.ui-state-active .cercalia-icon	  { background-image: url("images/cercalia-icons-f15543.png"); }
+.ui-state-hover .cercalia-icon	  { background-image: url("images/cercalia-icons-f15543.png"); }
+
+.cercalia-report { height: 12px; width: 12px; background-image: url("images/cercalia-icons-report-menu.png"); }
+.cercalia-report,
+.ui-widget-content .cercalia-report { background-image: url("images/cercalia-icons-report-menu.png"); }
+.ui-state-active .cercalia-report	  { background-image: url("images/cercalia-icons-report-menu.png"); }
+.ui-state-hover .cercalia-report	  { background-image: url("images/cercalia-icons-report-menu.png"); }
+
+.cercalia-logistics-icon { height: 22px; width: 20px; background-image: url("images/lorry-signs.png"); }
+.cercalia-logistics-icon,
+.ui-widget-content .cercalia-logistics-icon	{ background-image: url("images/lorry-signs.png"); }
+.ui-state-active .cercalia-logistics-icon	{ background-image: url("images/lorry-signs.png"); }
+.ui-state-hover .cercalia-logistics-icon	{ background-image: url("images/lorry-signs.png"); }
+
+/* 1.1. Selección del icono dentro el sprite (<type>)*/
+/* big */
+.cercalia-big-icon-magnifier	{ background-position: 0px 0px; }
+.cercalia-big-icon-road 		{ background-position: -36px 0px; }
+.cercalia-big-icon-pois 		{ background-position: -72px 0px; }
+.cercalia-big-icon-hidePane		{ background-position: -108px 0px; }
+.cercalia-big-icon-pencil		{ background-position: -144px 0px; }
+.cercalia-big-icon-rubber		{ background-position: -180px 0px; }
+.cercalia-big-icon-rule			{ background-position: -216px 0px; }
+.cercalia-big-icon-weather		{ background-position: -252px 0px; }
+.cercalia-big-icon-hand			{ background-position: -288px 0px; }
+.cercalia-big-icon-car			{ background-position: -322px 0px; }
+.cercalia-big-icon-map			{ background-position: -359px 0px; }
+.cercalia-big-icon-custom		{ background-position: -389px 0px; }
+.cercalia-big-icon-truck		{ background-position: -422px 0px; }
+.cercalia-big-icon-gas			{ background-position: -454px 0px; }
+.cercalia-big-icon-isochrone	{ background-position: -492px 0px; }
+
+/* icon */
+.ui-state-default .cercalia-icon-north,
+.cercalia-icon-north				{ background-image: url("images/north.png"); }
+.cercalia-icon-revert				{ background-position: 0px 0px; width: 25px; height: 27px; }
+.cercalia-icon-options				{ background-position: -36px -5px; height: 18px; width: 15px; }
+.cercalia-icon-poiAdd				{ background-position: -60px -5px; height: 18px; width: 15px; }
+.cercalia-icon-check-enabled		{ background-position: -83px -5px; height: 16px; width: 16px; }
+.cercalia-icon-radio-enabled		{ background-position: -109px -5px; height: 16px; width: 16px; }
+.cercalia-icon-zoom					{ background-position: -133px -8px; height: 10px; width: 10px; }
+.cercalia-icon-arrowDown			{ background-position: -150px -5px; height: 18px; width: 13px; }
+.cercalia-icon-arrowUp				{ background-position: -170px -5px; height: 18px; width: 13px; }
+.cercalia-icon-truck				{ background-position: -193px -5px; height: 18px; width: 13px; }
+.ui-state-default .cercalia-icon-streetView-enabled,
+.cercalia-icon-streetView-enabled	{ background-image: url("images/streetview.png"); height: 21px; width: 21px; margin-left: -10px; margin-top: -10px; }
+.ui-state-default .cercalia-icon-streetView-disabled,
+.cercalia-icon-streetView-disabled	{ background-image: url("images/streetview.png"); height: 21px; width: 21px; margin-left: -10px; margin-top: -10px;}
+
+/* report */
+.cercalia-report-gear			{ background-position: 0px 0px; }
+.cercalia-report-zoom			{ background-position: -26px 0; }
+.cercalia-report-gas			{ background-position: -51px 0; }
+.cercalia-report-cup			{ background-position: -77px 0; }
+.cercalia-report-parking		{ background-position: -102px 0; }
+
+/* logisitcs */
+.cercalia-logistics-icon-weight		{ background-position: 0px 1px; }
+.cercalia-logistics-icon-weightaxl	{ background-position: -60px 1px; }
+.cercalia-logistics-icon-height		{ background-position: -40px 1px; }
+.cercalia-logistics-icon-length		{ background-position: -80px 1px; }
+.cercalia-logistics-icon-width		{ background-position: -20px 1px; }
+.cercalia-logistics-icon-maxvel		{ background-position: 20px 1px; }
+.cercalia-logistics-icon-dangerous-goods { background-position: -100px 1px; }
+
+.ui-state-default .cercalia-icon-zoomin,
+.cercalia-icon-zoomin { background-image: url("images/zoom-icons.gif"); background-position: 0px 0px; width: 13px; height: 13px; margin-left: -7px; margin-top: -7px; }
+.ui-state-default .cercalia-icon-zoomout,
+.cercalia-icon-zoomout { background-image: url("images/zoom-icons.gif"); background-position: -13px 0px; width: 13px; height: 13px; margin-left: -7px; margin-top: -7px; }
+
+/* categories */
+.cercalia-icon-category,
+.ui-widget-content .cercalia-icon-category { background-image: url("images/cercalia-icons-categories.png"); }
+
+.cercalia-icon-category-C001	{ background-position: 0px -80px; }
+.cercalia-icon-category-C002	{ background-position: 0px -176px; }
+.cercalia-icon-category-C003	{ background-position: 0px -192px; }
+.cercalia-icon-category-C004	{ background-position: 0px -64px; }
+.cercalia-icon-category-C005	{ background-position: 0px 0px; }
+.cercalia-icon-category-C006	{ background-position: 0px -16px; }
+.cercalia-icon-category-C007	{ background-position: 0px -112px; }
+.cercalia-icon-category-C008	{ background-position: 0px -32px; }
+.cercalia-icon-category-C009	{ background-position: -16px 0px; }
+.cercalia-icon-category-C010	{ background-position: 0px -240px; }
+.cercalia-icon-category-C011	{ background-position: -16px -32px; }
+.cercalia-icon-category-C012	{ background-position: 0px -272px; }
+.cercalia-icon-category-C013	{ background-position: -16px -288px; }
+.cercalia-icon-category-C014	{ background-position: -16px -80px; }
+.cercalia-icon-category-C015	{ background-position: -16px -144px; }
+.cercalia-icon-category-C016	{ background-position: 0px -16px; }
+.cercalia-icon-category-C017	{ background-position: 0px -128px; }
+.cercalia-icon-category-C018	{ background-position: 0px -288px; }
+.cercalia-icon-category-C019	{ background-position: 0px -96px; }
+.cercalia-icon-category-C020	{ background-position: -32px -64px; }
+.cercalia-icon-category-C021	{ background-position: 0px 0px; }
+.cercalia-icon-category-C022	{ background-position: -32px -80px; }
+.cercalia-icon-category-C023	{ background-position: -16px -240px; }
+.cercalia-icon-category-C024	{ background-position: 0px -208px; }
+.cercalia-icon-category-C025	{ background-position: -16px -272px; }
+.cercalia-icon-category-C026	{ background-position: 0px -304px; }
+.cercalia-icon-category-C027	{ background-position: -16px -192px; }
+.cercalia-icon-category-C028	{ background-position: -16px -96px; }
+.cercalia-icon-category-C029	{ background-position: -16px -304px; }
+.cercalia-icon-category-C030	{ background-position: -32px 0px; }
+.cercalia-icon-category-C031	{ background-position: -32px -112px; }
+.cercalia-icon-category-C032	{ background-position: -16px -112px; }
+.cercalia-icon-category-C033	{ background-position: 0px -256px; }
+.cercalia-icon-category-C034	{ background-position: -16px -160px; }
+.cercalia-icon-category-C035	{ background-position: -16px -16px; }
+.cercalia-icon-category-C036	{ background-position: -16px -256px; }
+.cercalia-icon-category-C037	{ background-position: -16px -224px; }
+.cercalia-icon-category-C038	{ background-position: -32px -48px; }
+.cercalia-icon-category-C039	{ background-position: 0px -160px; }
+.cercalia-icon-category-C040	{ background-position: -16px -48px; }
+.cercalia-icon-category-C041	{ background-position: -32px -16px; }
+.cercalia-icon-category-C042	{ background-position: -32px -96px; }
+.cercalia-icon-category-C043	{ background-position: 0px -224px; }
+.cercalia-icon-category-C044	{ background-position: 0px 0px; }
+.cercalia-icon-category-C045	{ background-position: -32px -32px; }
+.cercalia-icon-category-C046	{ background-position: -16px -128px; }
+.cercalia-icon-category-C047	{ background-position: -16px -176px; }
+.cercalia-icon-category-C048	{ background-position: -32px -128px; }
+.cercalia-icon-category-C049	{ background-position: 0px -48px; }
+.cercalia-icon-category-C050	{ background-position: -16px -64px; }
+.cercalia-icon-category-D00TRA	{ background-position: 0px -144px; }
+.cercalia-icon-category-D00ESC_INF	{ background-position: -16px -208px; }
+.cercalia-icon-category-D00ESC_PRI	{ background-position: -16px -208px; }
+.cercalia-icon-category-D00ESC_SEC	{ background-position: -16px -208px; }
+.cercalia-icon-category-D00ESC_FPR	{ background-position: -16px -208px; }
+.cercalia-icon-category-D00ESC_RES	{ background-position: -16px -208px; }
+.cercalia-icon-category-D00PNG	{ background-position: -32px -144px; }
+.cercalia-icon-category-D00RAD	{ background-position: -32px -160px; }
+.cercalia-icon-category-D00A2	{ background-position: -32px -176px; }
+.cercalia-icon-category-D00A3	{ background-position: -32px -192px; }
+.cercalia-icon-category-D00A4	{ background-position: -32px -208px; }
+.cercalia-icon-category-D00A5	{ background-position: -32px -224px; }
+.cercalia-icon-category-D00CAM	{ background-position: -32px -240px; }
+.cercalia-icon-category-D104	{ background-position: -32px -256px; }
+
+/* checks y radios semitrasparentes*/
+.cercalia-icon.cercalia-icon-traffic-radio-disabled,
+.ui-state-default .cercalia-icon.cercalia-icon-traffic-radio-disabled,
+.ui-state-active .cercalia-icon.cercalia-icon-traffic-radio-disabled,
+.ui-state-hover .cercalia-icon.cercalia-icon-traffic-radio-disabled
+{ background-image: url("images/traffic-radios.png"); background-position: 0px 0px; }
+
+.cercalia-icon.cercalia-icon-traffic-radio-enabled,
+.ui-state-default .cercalia-icon.cercalia-icon-traffic-radio-enabled,
+.ui-state-active .cercalia-icon.cercalia-icon-traffic-radio-enabled,
+.ui-state-hover .cercalia-icon.cercalia-icon-traffic-radio-enabled
+{ background-image: url("images/traffic-radios.png"); background-position: 0px -20px; }
+
+.cercalia-icon.cercalia-icon-traffic-check-disabled,
+.ui-state-default .cercalia-icon.cercalia-icon-traffic-check-disabled,
+.ui-state-active .cercalia-icon.cercalia-icon-traffic-check-disabled,
+.ui-state-hover .cercalia-icon.cercalia-icon-traffic-check-disabled
+{ background-image: url("images/traffic-checks.png"); background-position: 0px 0px; }
+
+.cercalia-icon.cercalia-icon-traffic-check-enabled,
+.ui-state-default .cercalia-icon.cercalia-icon-traffic-check-enabled,
+.ui-state-active .cercalia-icon.cercalia-icon-traffic-check-enabled,
+.ui-state-hover .cercalia-icon.cercalia-icon-traffic-check-enabled
+{ background-image: url("images/traffic-checks.png"); background-position: 0px -20px; }
+
+.cercalia-icon.cercalia-icon-check-disabled,
+.ui-state-default .cercalia-icon.cercalia-icon-check-disabled,
+.ui-state-active .cercalia-icon.cercalia-icon-check-disabled,
+.ui-state-hover .cercalia-icon.cercalia-icon-check-disabled
+{ background-image: url("images/disabled-check.png"); background-position: 0px 0px; }
+
+.cercalia-icon.cercalia-icon-radio-disabled,
+.ui-state-default .cercalia-icon.cercalia-icon-radio-disabled,
+.ui-state-active .cercalia-icon.cercalia-icon-radio-disabled,
+.ui-state-hover .cercalia-icon.cercalia-icon-radio-disabled
+{ background-image: url("images/disabled-radio.png"); background-position: 0px 0px; }
+
+.cercalia-icon.cercalia-icon-close,
+.ui-state-default .cercalia-icon.cercalia-icon-close,
+.ui-state-active .cercalia-icon.cercalia-icon-close,
+.ui-state-hover .cercalia-icon.cercalia-icon-close
+{ background-image: url("images/close.png"); }
+
+.cercalia-icon.cercalia-loader
+{ background-image: url("images/cercalia-loader.gif"); height: 40px; width: 40px; }
+
+/* MARKERS */
+.cercalia-icon.cercalia-marker-icon-A,
+.ui-state-default .cercalia-icon.cercalia-marker-icon-A,
+.ui-state-active .cercalia-icon.cercalia-marker-icon-A,
+.ui-state-hover .cercalia-icon.cercalia-marker-icon-A
+{ background-image: url("../../img/cercalia-marker-icon-A.png"); height: 38px; width: 28px; }
+
+.cercalia-icon.cercalia-marker-icon-B,
+.ui-state-default .cercalia-icon.cercalia-marker-icon-B,
+.ui-state-active .cercalia-icon.cercalia-marker-icon-B,
+.ui-state-hover .cercalia-icon.cercalia-marker-icon-B
+{ background-image: url("../../img/cercalia-marker-icon-B.png"); height: 38px; width: 28px; }
+
+.cercalia-icon.cercalia-marker-icon-1,
+.ui-state-default .cercalia-icon.cercalia-marker-icon-1,
+.ui-state-active .cercalia-icon.cercalia-marker-icon-1,
+.ui-state-hover .cercalia-icon.cercalia-marker-icon-1
+{ background-image: url("../../img/cercalia-marker-icon-1.png"); height: 38px; width: 28px; }
+
+.cercalia-icon.cercalia-marker-icon-2,
+.ui-state-default .cercalia-icon.cercalia-marker-icon-2,
+.ui-state-active .cercalia-icon.cercalia-marker-icon-2,
+.ui-state-hover .cercalia-icon.cercalia-marker-icon-2
+{ background-image: url("../../img/cercalia-marker-icon-2.png"); height: 38px; width: 28px; }
+
+.cercalia-icon.cercalia-marker-icon-3,
+.ui-state-default .cercalia-icon.cercalia-marker-icon-3,
+.ui-state-active .cercalia-icon.cercalia-marker-icon-3,
+.ui-state-hover .cercalia-icon.cercalia-marker-icon-3
+{ background-image: url("../../img/cercalia-marker-icon-3.png"); height: 38px; width: 28px; }
+
+.cercalia-icon.cercalia-marker-icon-4,
+.ui-state-default .cercalia-icon.cercalia-marker-icon-4,
+.ui-state-active .cercalia-icon.cercalia-marker-icon-4,
+.ui-state-hover .cercalia-icon.cercalia-marker-icon-4
+{ background-image: url("../../img/cercalia-marker-icon-4.png"); height: 38px; width: 28px; }
+
+.cercalia-icon.cercalia-marker-icon-5,
+.ui-state-default .cercalia-icon.cercalia-marker-icon-5,
+.ui-state-active .cercalia-icon.cercalia-marker-icon-5,
+.ui-state-hover .cercalia-icon.cercalia-marker-icon-5
+{ background-image: url("../../img/cercalia-marker-icon-5.png"); height: 38px; width: 28px; }
+
+.cercalia-icon.cercalia-marker-icon-6,
+.ui-state-default .cercalia-icon.cercalia-marker-icon-6,
+.ui-state-active .cercalia-icon.cercalia-marker-icon-6,
+.ui-state-hover .cercalia-icon.cercalia-marker-icon-6
+{ background-image: url("../../img/cercalia-marker-icon-6.png"); height: 38px; width: 28px; }
+
+.cercalia-icon.cercalia-marker-icon-7,
+.ui-state-default .cercalia-icon.cercalia-marker-icon-7,
+.ui-state-active .cercalia-icon.cercalia-marker-icon-7,
+.ui-state-hover .cercalia-icon.cercalia-marker-icon-7
+{ background-image: url("../../img/cercalia-marker-icon-7.png"); height: 38px; width: 28px; }
+
+.cercalia-icon.cercalia-marker-icon-8,
+.ui-state-default .cercalia-icon.cercalia-marker-icon-8,
+.ui-state-active .cercalia-icon.cercalia-marker-icon-8,
+.ui-state-hover .cercalia-icon.cercalia-marker-icon-8
+{ background-image: url("../../img/cercalia-marker-icon-8.png"); height: 38px; width: 28px; }
+
+.cercalia-icon.cercalia-marker-icon-9,
+.ui-state-default .cercalia-icon.cercalia-marker-icon-9,
+.ui-state-active .cercalia-icon.cercalia-marker-icon-9,
+.ui-state-hover .cercalia-icon.cercalia-marker-icon-9
+{ background-image: url("../../img/cercalia-marker-icon-9.png");height: 38px; width: 28px; }
+
+.cercalia-icon.cercalia-marker-icon-10,
+.ui-state-default .cercalia-icon.cercalia-marker-icon-10,
+.ui-state-active .cercalia-icon.cercalia-marker-icon-10,
+.ui-state-hover .cercalia-icon.cercalia-marker-icon-10
+{ background-image: url("../../img/cercalia-marker-icon-10.png"); height: 38px; width: 28px; }
+
+/* SUGGEST */
+.cercalia-suggest { background-image: url("images/cercalia-suggest-icons-f15543.png"); background-repeat: no-repeat; position: absolute; display: block; height: 26px; width: 26px; left: 0; top: -1px; }
+.ui-state-focus .cercalia-suggest { background-image: url("images/cercalia-suggest-icons.png"); }
+.cercalia-suggest.address { background-position: 0px 0px !important; }
+.cercalia-suggest.locality { background-position: 0px -24px !important; }
+.cercalia-suggest.poi-C013 { background-position: 0px -74px !important; }
+.cercalia-suggest.poi-C009 { background-position: 0px -50px !important; }
+.cercalia-suggest.poi-C031 { background-position: 0px -100px !important; }
+.cercalia-suggest.poi-C036 { background-position: 0px -124px !important; }
+.cercalia-suggest.poi-C030 { background-position: 0px -150px !important; }
+.cercalia-suggest.poi-C045 { background-position: 0px -174px !important; }
+.cercalia-suggest.poi-C048 { background-position: 0px -200px !important; }
+.cercalia-suggest.poi-C006 { background-position: 0px -224px !important; }
+.cercalia-suggest.poi-C015 { background-position: 0px -250px !important; }
+.cercalia-suggest.poi-C004 { background-position: 0px -274px !important; }
+.cercalia-suggest.poi-C005 { background-position: 0px -298px !important; }
+.cercalia-suggest.poi-7389 { background-position: 0px -324px !important; }
+.cercalia-suggest.poi-C043 { background-position: 0px -350px !important; }
+.cercalia-suggest.poi-C010 { background-position: 0px -376px !important; }
+.cercalia-suggest.poi-C037 { background-position: 0px -400px !important; }
+.cercalia-suggest.poi-9942 { background-position: 0px -426px !important; }
+
+
+/* 2. Bàsicos */
+.ui-no-corner-all, .ui-no-corner-bottom, .ui-no-corner-right, .ui-no-corner-br { border-bottom-right-radius: 0px; }
+.ui-no-corner-all, .ui-no-corner-bottom, .ui-no-corner-left, .ui-no-corner-bl { border-bottom-left-radius: 0px; }
+.ui-no-corner-all, .ui-no-corner-top, .ui-no-corner-right, .ui-no-corner-tr { border-top-right-radius: 0px; }
+.ui-no-corner-all, .ui-no-corner-top, .ui-no-corner-left, .ui-no-corner-tl { border-top-left-radius: 0px; }
+.cercalia-box-sizing {-webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; }
+.ui-widget-content input { margin-bottom: 5px; padding: 5px 10px; width: 100%; box-sizing:border-box; -moz-box-sizing:border-box; }
+.ui-widget-content select { margin-bottom: 5px; padding: 5px 10px; width: 50%; box-sizing:border-box; -moz-box-sizing:border-box; }
+
+/* 2.1 Map */
+.cercaliaMap { background-color: transparent; }	/* ViewPort del mapa */
+.cercaliaMap .mapLogo{position: absolute;bottom:0px; right:0px;}
+
+/* 2.2. Popups */
+.cercalia-popup {max-width: 400px; min-width: 130px; position: absolute; background-color: white;padding: 4px; left: 18px;top: -20px; margin-bottom: 25px;border: 1px solid #cccccc; border-radius: 3px; -webkit-box-shadow: 2px 2px 5px 0px rgba(45, 45, 45, 0.7);-moz-box-shadow: 2px 2px 5px 0px rgba(45, 45, 45, 0.7);	box-shadow: 2px 2px 5px 0px rgba(45, 45, 45, 0.7);}
+.cercalia-popup:after,.cercalia-popup:before {top: 100%;border: solid transparent;content: " ";height: 0;width: 0;position: absolute;pointer-events: none;}
+.cercalia-popup:after {	border-right-color: #FFFFFF; border-width: 6px;	left: -12px;margin-right: -10px;	top: 9px;}
+.cercalia-popup:before {border-right-color: #b0b0b0;border-width: 7px;left: -14px;margin-right: -8px;top: 8px;}
+.cercalia-custom-popup {position: absolute;font-size: 12px;min-width: 20px;width: auto;min-height: 20px;z-index: 10;background-color: white;}
+.cercalia-popup-closer {position: absolute;right: 10px;top: 12px;width: 12px;height: 12px;background-image: url("images/close-popup.png");cursor:pointer;}
+.cercalia-popup-title {padding: 5px 20px 5px 10px;font-weight: bold;border-radius: 2px;}
+.cercalia-popup-content {margin-top: 5px;padding: 5px;font-size: 10px;}
+
+/* 2.3. Label */
+.cercalia-label {display:table;font-family: Arial; font-size: 11px; position: absolute;background-color: #FFFFFF;padding: 3px 8px;text-align: center;bottom: 24px;right: -10px;white-space: nowrap;border: 1px solid #ccc;border-radius: 3px;-webkit-box-shadow: 2px 2px 5px 0px rgba(45, 45, 45, 0.7);-moz-box-shadow: 2px 2px 5px 0px rgba(45, 45, 45, 0.7);box-shadow: 2px 2px 5px 0px rgba(45, 45, 45, 0.7);}
+.cercalia-label:after,.cercalia-label:before {top: 100%;border: solid transparent;content: " ";height: 0;width: 0;position: absolute;pointer-events: none;}
+.cercalia-label:after {border-top-color: white;border-width: 5px;right: 5px;margin-left: -10px;}
+.cercalia-label:before {border-top-color: #B0B0B0;border-width: 6px;margin-left: -11px;right: 3px;}
+.cercalia-lightlabel {display:table;font-family:Arial;font-size:11px;background-color: white;border-color: 1px solid black;position: absolute;background-color: #FFFFFF;padding: 3px 8px;text-align: center;bottom: 15px;right: -10px;white-space: nowrap;border: 1px solid #ccc;}
+.cercalia-img-label{margin-right: 2px;position: relative;position: relative; display: table-cell;vertical-align: middle;}
+.cercalia-text-label{position: relative;display: table-cell;vertical-align: middle;}
+
+/* 2.4. Controles y Custom */
+.ol-overlaycontainer-stopevent div { z-index: 1; }
+.cercalia-bar-top .cercalia-control {z-index: 99999; height: 36px;margin-left: 10px;top: 5px; width: 36px; float: left;}
+.cercalia-bar-top .cercalia-control .ui-button-icon-primary { left: 7px; top: 8px; }
+
+/* 2.5. Control ZoomSlider */
+.cercaliaMap .cercalia-zoomslider.ol-zoomslider { z-index: 10; position: absolute; top: 140px; overflow: visible; padding: 0; background: url("images/zoombar.png"); width:20px; border-radius: 0px; cursor: pointer; }
+.cercaliaMap .cercalia-zoomslider .cercalia-zoomslider-zoom-in { position: absolute; left: -2px; height: 30px; width: 24px; }
+.cercaliaMap .cercalia-zoomslider .cercalia-zoomslider-zoom-out { position: absolute; left: -2px; height: 30px; width: 24px; }
+.cercaliaMap .ol-zoomslider .ol-zoomslider-thumb{ height: 4px; left: -5px !important; width: 22px; }
+
+/* 2.6. Control Zoom */
+.cercalia-control-zoom { z-index: 1; border-radius: 4px;padding: 2px;position: absolute; }
+.cercalia-control-zoom .ui-button-text { padding: 0px; }
+.cercalia-control-zoom a {display: block;font-family: 'Lucida Grande', Verdana, Geneva, Lucida, Arial, Helvetica,sans-serif;font-size: 18px;font-weight: bold;height: 28px;margin: 1px;padding-top: 3px;text-align: center;text-decoration: none;width: 29px;}
+
+.cercalia-control-zoom-mobile {z-index: 1; border-radius: 4px;padding: 2px;position: absolute;}
+.cercalia-control-zoom-mobile .ui-button-text { padding: 0px; margin-top: 8px }
+.cercalia-control-zoom-mobile a {display: block;font-family: 'Lucida Grande', Verdana, Geneva, Lucida, Arial, Helvetica,sans-serif;font-size: 18px;font-weight: bold;height: 40px;margin: 1px;padding-top: 3px;text-align: center;text-decoration: none;width: 40px;}
+
+.ol-touch .cercalia-control-zoom a {font-size: 20px;height: 30px;line-height: 26px;width: 30px;}
+
+/* 2.7. Control RotateNorth */
+.cercalia-control-rotate-north-small { z-index: 5; left: 26px; position: absolute; top: 70px; }
+.cercalia-control-rotate-north-small .ui-button-text { padding: 0px; }
+.cercalia-control-rotate-north-small a {display: block;font-family: 'Lucida Grande', Verdana, Geneva, Lucida, Arial, Helvetica,sans-serif;font-size: 16px;font-weight: bold;text-align: center;text-decoration: none;height: 22px;width: 22px;}
+.ol-touch .cercalia-control-rotate-north-small a {font-size: 20px;height: 30px;line-height: 26px;width: 30px;}
+.cercalia-control-rotate-north { left: 26px; position: absolute; top: 65px; }
+.cercalia-control-rotate-north .ui-button-text { padding: 0px; }
+.cercalia-control-rotate-north a {display: block;font-family: 'Lucida Grande', Verdana, Geneva, Lucida, Arial, Helvetica,sans-serif;font-size: 18px;font-weight: bold;height: 28px;padding-top: 3px;text-align: center;text-decoration: none;width: 29px;}
+.ol-touch .cercalia-control-rotate-north a {font-size: 20px;height: 30px;line-height: 26px;width: 30px;}
+
+/* 2.8. Control Full Screen i Control Reiniciar rotacion*/
+.cercaliaMap .ol-full-screen { z-index: 1; margin: 0px; padding: 0px; }
+.cercaliaMap .ol-full-screen button { right: 8px;padding: 2px;position: absolute;width: 29px;height: 28px;content: none !important;cursor: pointer;padding-top: 0px;}
+.cercaliaMap .ol-full-screen button:after { content: ""; }
+.cercaliaMap .ol-full-screen button .ui-button-text { padding: 0px; height: 0px; width: 0px; }
+.cercaliaMap .ol-full-screen button .ui-button-icon-primary { margin-left: -9px; }
+
+.cercaliaMap .ol-rotate button { z-index: 5; right: 8px;padding: 2px;position: absolute;top: 95px;width: 29px;height: 28px;content: none !important;cursor: pointer;padding-top: 0px;}
+.cercaliaMap .ol-rotate button:after { content: ""; }
+.cercaliaMap .ol-rotate button .ui-button-text { padding: 0px; height: 0px; width: 0px; }
+.cercaliaMap .ol-rotate button .ui-button-icon-primary { margin-left: -9px; }
+
+/* 2.9. Controls Barra Superior */
+.cercalia-bar-top .control span{top: 8px;left: 7px;}
+
+/* 2.10 Control DragControl */
+/*.cercalia-bar-top .dragControl { margin-left: 10px; top: 5px; }*/
+
+/* 2.11. Control DrawControl */
+/*.cercalia-bar-top .drawControl { margin-left: 10px; top: 5px; }*/
+.dialogDrawBox { min-height: inherit !important; }
+.dialogDrawBox .point {width: 55px;height: 56px; display: inline-block; margin-right: 10px; background: url("images/btn_point.gif");cursor:pointer}
+.dialogDrawBox .line {width: 55px;height: 56px; display: inline-block;margin-right: 10px;background: url("images/btn_line.gif");cursor:pointer}
+.dialogDrawBox .line .active{background-position:0px 56px;}
+.dialogDrawBox .polygon {width: 55px;height: 56px; display: inline-block;margin-right: 10px;background: url("images/btn_polygon.gif");cursor:pointer}
+.dialogDrawBox .circle {width: 55px;height: 56px; display: inline-block;background: url("images/btn_circle.gif");cursor:pointer}
+.dialogDrawBox .active{background-position:0px 56px;}
+
+/* 2.12. Control CleanControl */
+/*.cercalia-bar-top .cleanControl { margin-left: 10px; top: 5px; }*/
+
+/* 2.13. Control MeasureControl */
+/*.cercalia-bar-top .measureControl { margin-left: 10px; top: 5px; }*/
+.ui-dialog.measureDialogControl { padding: 0px; border-width: 0px; }
+.ui-dialog.measureDialogControl .ui-dialog-titlebar {display:none}
+.ui-dialog.measureDialogControl .ui-dialog-content { padding: 0; min-height: inherit !important; }
+.ui-dialog.measureDialogControl ul { margin:0; padding:0; border-width: 1px; }
+.ui-dialog.measureDialogControl ul li {width: 100%; margin:0; padding:0; border-width: 0px;text-align: left;}
+
+/* 2.14. Control MeteoControl */
+/*.cercalia-bar-top .meteoControl { margin-left: 10px; top: 5px;}*/
+.widTempsNexus{}
+.meteo1{clear:both;color:#666666;font-weight:bold;font-size:11px;font-family:Arial;background-color: #E1E1E1;padding: 2px; width: 235px;margin-left:7px;/*margin-bottom:3px;*/}
+.colmeteo1{float:left;margin-top:5px;margin-left:15px;margin-right:4px;}
+.colmeteo1_2{float:left;margin-top:5px;margin-left:7px;margin-right:4px;}
+.colmeteo2{float:left; /*margin-bottom: 2px;*/border-right:solid 1px #E1E1E1;padding-right:3px;padding-top:3px;padding-bottom:3px;}
+.meteo12{clear:both;color:#666666;font-weight:bold;font-size:11px;font-family:Arial;background-color: #E1E1E1;padding: 5px;float:left;margin-right:5px;padding-right:22px;padding-left:3px;}
+.meteo2{color:#6a7d81;font-size:10px;font-family:Arial;}
+.meteoLocNexus{color:#0065CD;font-weight:bold;font-family:Arial;font-size:12px;padding-left:10px; padding-top:8px;margin-bottom:5px;}
+.meteoTemprs{float:left;margin-left: 8px;/*margin-bottom:2px;*/}
+.meteoTemprsB{float:left;margin-top:4px;margin-right:10px;}
+.meteoTempMax{color:#c13333;font-weight:bold;font-family:Arial;font-size:11px; }
+.meteoTempMin{color:#3358c1;font-weight:bold;font-family:Arial;font-size:11px;}
+.meteoWind{float:left;margin-top:3px;margin-left:5px;}
+.meteoPrec{float:left;margin-top:3px;text-align:center; margin-left: 3px;font-size:10px;}
+.meteoDiaSec{float:left;margin-right:10px;}
+.meteoDiaSep{border-top: 1px solid #E1E1E1; clear: both; margin-left: 7px;width: 238px;}
+.meteoCopy{font-size: 9px;text-align:center;width:239px;margin-left:7px;padding-top:6px;clear:both;border-top: 1px solid #E1E1E1;}
+
+/* 2.15. Interficie grafica API */
+.cercalia-bar-top { z-index: 200; padding: 0 5px; box-sizing: border-box; height: 50px; width: 100%; background: url("images/bg-toolbar.png"); position: absolute; top: 0px; left: 0px; -webkit-box-shadow: 0px 5px 5px 0px rgba(50, 50, 50, 0.65);-moz-box-shadow: 0px 5px 5px 0px rgba(50, 50, 50, 0.65);box-shadow: 0px 5px 5px 0px rgba(50, 50, 50, 0.65);}
+
+/* 2.16. LayerSwitcher */
+.cercalia-bar-top .layerswitcher { top: 5px; float: right; margin-right: 10px; cursor: pointer; height: 38px; width: 135px }
+.cercalia-bar-top .layerswitcherList { display: none; margin-right: 0px; top: 48px; position: absolute; right: 15px; width: 136px; z-index: 10; }
+.cercalia-bar-top .layerswitcherList ul { border-width: 1px; border-style: solid; margin: 0px; padding: 0; }
+.cercalia-bar-top .layerswitcherList li { width: 100%; list-style: none outside none; display: block; padding: 2px; font-weight: bold; text-align: left; border: none; }
+.cercalia-bar-top .layerswitcher .ui-button-icon-primary {display: none;}
+
+/*Pantallas pequeñas*/
+@media all and (max-width: 985px) {
+	.cercalia-bar-top .layerswitcher { height: 38px; width: 38px; }
+	.cercalia-bar-top .layerswitcher .ui-button-icon-primary { display: block; top: 8px; left: 0px;}
+	.cercalia-bar-top .layerswitcher .ui-button-text { display: none; }
+	.cercalia-bar-top .layerswitcher .ui-button-icon-secondary { display: none; }
+	.cercalia-bar-top .layerswitcherList { right: 20px; }
+}
+/*Pantallas pequeñas*/
+@media all and (min-width: 984px) {
+	.cercalia-bar-top .layerswitcherList { right: 15px; }
+}
+
+
+@media all and (max-width: 750px) {
+	.cercalia-bar-top .logisticsswicher { height: 38px; width: 38px; }
+	.cercalia-bar-top .logisticsswicher .ui-button-icon-primary { display: block; top: 8px; }
+	.cercalia-bar-top .logisticsswicher .ui-button-text { display: none; }
+	.cercalia-bar-top .logisticsswicher .ui-button-icon-secondary { display: none; }
+}
+
+/* 2.17. Traffic Switch */
+.cercalia-bar-top .trafficswitcher { top: 5px; float: right; margin-right: 10px; height: 38px; text-align: center; width: 90px; }
+.cercalia-bar-top .trafficswitcherList { position: absolute; right: 160px; width: 170px; display: none; top: 48px; z-index : 10 }
+.cercalia-bar-top .trafficswitcherList ul { border-width: 1px; border-style: solid; margin: 0px; padding: 0; }
+.cercalia-bar-top .trafficswitcherList li { width: 100%; list-style: none outside none; display: block; padding: 2px; font-weight: bold; text-align: left; border: none; }
+.cercalia-bar-top .trafficswitcherList li:hover {cursor: pointer;}
+.cercalia-bar-top .trafficswitcherList li.radioElem span.radioEnabled {background-position: 0px 16px;}
+.cercalia-bar-top .trafficswitcherList li.radioElem span.radioDisabled {background-position: 0px 0px;}
+.cercalia-bar-top .trafficswitcherList li.checkElem span.checkEnabled {background-position: 0px 16px; }
+.cercalia-bar-top .trafficswitcherList li checkElem span.checkDisabled {background-position: 0px 0px; }
+.cercalia-bar-top .trafficswitcher .ui-button-icon-primary {display: none;}
+
+/* 2.18. Control CustomSwitcher */
+.customswitcher { top: 5px; float: right; margin-right: 10px; cursor: pointer; height: 38px; width: 135px }
+.customswitcherList { display: none; margin-right: 0px; top: 48px; position: absolute; right: 15px; width: 136px; z-index: 10; }
+.customswitcherList ul { border-width: 1px; border-style: solid; margin: 0px; padding: 0; }
+.customswitcherList li { width: 100%; list-style: none outside none; display: block; padding: 2px; font-weight: bold; text-align: left; border: none; }
+.customswitcher .ui-button-icon-primary {display: none;}
+
+/* 2.19. Control StreetView */
+.cercalia-control-streetview { position: absolute; top: 100px; right: 16px; height: 26px; width: 27px; }
+.streetViewDialogControl{}
+
+/*Pantallas pequeñas*/
+@media all and (max-width: 985px) {
+	.cercalia-bar-top .trafficswitcher { height: 38px; width: 38px; }
+	.cercalia-bar-top .trafficswitcher .ui-button-icon-primary { display: block; top: 8px; }
+	.cercalia-bar-top .trafficswitcher .ui-button-text { display: none; }
+	.cercalia-bar-top .trafficswitcher .ui-button-icon-secondary { display: none; }
+	.cercalia-bar-top .trafficswitcherList { right: 68px; }
+}
+/*Pantallas pequeñas*/
+@media all and (min-width: 984px) {
+	.cercalia-bar-top .trafficswitcherList { right: 160px; }
+}
+
+/* 2.18. Traffic Predicted Dialog*/
+.menuDialogPredictTraffic {width: 350px !important; }
+.menuDialogPredictTraffic .selectDay {float:left; width:160px;height:30px}
+.menuDialogPredictTraffic .selectDay span{display:inline-block;width:35px;}
+.menuDialogPredictTraffic .selectDay select{width:90px;}
+.menuDialogPredictTraffic .selectLevel {float:left; width:160px;height:30px;margin-left:6px}
+.menuDialogPredictTraffic .selectLevel span{display:inline-block;width:35px;}
+.menuDialogPredictTraffic .selectLevel select{width:120px;}
+.menuDialogPredictTraffic .sliderdiv {margin-top:10px}
+.menuDialogPredictTraffic .sliderdiv .sliderlabel {float:left;width:50px;}
+.menuDialogPredictTraffic .sliderdiv .slider {float:left;width:270px}
+.menuDialogPredictTraffic .sliderscale {float:right;width:270px;margin-right:2px;}
+.menuDialogPredictTraffic .sliderscale span {display:inline-block;width:45px;text-align:right;font-size:9px}
+.menuDialogPredictTraffic .previsionLegendDiv{width:274px;height:38px;margin-top:15px;background:url('images/panell-trafico.png') no-repeat;margin-left: 13px;}
+.menuDialogPredictTraffic .previsionLegendDate{float:left;font-size:11px;font-weight:bold;padding-left:15px;padding-top:12px;}
+.menuDialogPredictTraffic .previsionLegendColors{float:right;margin-right:25px;margin-top:5px;width:125px;}
+.menuDialogPredictTraffic .previsionLegendColors2{float:right;font-size:9px;margin-top:5px;width:145px;}
+
+/* 2.19. Context Menu (boton derecho) */
+.cercalia-contextmenu {display: none;z-index: 15;position: absolute;overflow: hidden;white-space: nowrap;font-family: sans-serif;padding: 0px;}
+.cercalia-contextmenu li {display: block;list-style: none;white-space: nowrap;padding: 5px;width: 100%;border-width: 1px 0px;text-align: left;}
+.cercalia-contextmenu li .ui-button-text {padding: 2px 10px 2px 2px;}
+.cercalia-contextmenu li.cercalia-contextmenu-last {border-width: 0px;}
+
+/* 2.20. LogisticsSwitcher */
+.cercalia-bar-top .logisticsswicher { top: 5px; float: right; margin-right: 10px; cursor: pointer; height: 38px; width: 135px }
+.cercalia-bar-top .logisticsswicher .ui-button-icon-primary { display: none; }
+.ui-dialog .ui-dialog-content.cercalia-control-logistics-dialog { overflow: hidden; }
+.cercalia-control-logistics-dialog .cercalia-logistics-element { margin-bottom: 5px; position: relative; width: 220px; float: left; }
+.cercalia-control-logistics-dialog .cercalia-logistics-element-odd { margin-right: 25px; }
+.cercalia-control-logistics-dialog .cercalia-logistics-legend { background-color: #F5F5F5; }
+.cercalia-control-logistics-dialog .cercalia-logistics-legend .cercalia-logistics-legend-tramo { height: 5px; width: 20px; float: left; margin: 9px 5px 5px 5px; background-color: rgba(255, 0, 0, 0.5); }
+.cercalia-control-logistics-dialog .cercalia-logistics-legend .cercalia-logistics-legend-text { padding: 5px; float: left;}
+.cercalia-control-logistics-dialog .cercalia-logistics-element .cercalia-logistics-check { width: auto; }
+.cercalia-control-logistics-dialog .cercalia-logistics-element .cercalia-logistics-icon { position: absolute; top: -1px; left: 22px; }
+.cercalia-control-logistics-dialog .cercalia-logistics-element .cercalia-logistics-text { position: absolute; top: 4px; left: 47px; }
+.cercalia-control-logistics-dialog .cercalia-logistics-element .cercalia-logistics-text-noblank { left: 25px; }
+.cercalia-control-logistics-dialog .cercalia-logistics-element .cercalia-logistics-value { width: 50px; position: absolute; right: 12px; padding: 2px 5px; top: 1px; }
+.cercalia-control-logistics-dialog .cercalia-logistics-element .cercalia-logistics-units { position: absolute; right: 0; top: 4px; width: 8px; text-align: center; }
+.cercalia-control-logistics-dialog .cercalia-logistics-element-options { background-color: #F5F5F5; padding: 10px; display: none; }
+.cercalia-control-logistics-dialog .cercalia-logistics-element-options .cercalia-logistics-element-option-input { width: 100px; }
+.cercalia-control-logistics-dialog .cercalia-logistics-element-options span { margin-right: 10px; } 
+.cercalia-control-logistics-dialog .cercalia-logistics-element-options .ui-datepicker-trigger { border: none; background: none; position: absolute; }
+.cercalia-control-logistics-dialog .cercalia-logistics-element-options .cercalia-logistics-element-option-hoursTitle { margin-top: 10px;   float: left; }
+.cercalia-control-logistics-dialog .cercalia-logistics-element-options .cercalia-logistics-element-option-hoursValue { margin-top: 10px; text-align: center; }
+
+/* 2.21. Traffic HDFlow & Affectations */
+.menuDialogLiveTraffic {width: auto !important; font-size:11px; padding-top: 6px; border:2px solid #ccc !important; padding:5px 5px 0px 10px}
+.menuDialogLiveTraffic .hdflow{width: 195px; height: 58px;}
+.menuDialogLiveTraffic .hdflow .trafficIcon{}
+.menuDialogLiveTraffic .hdflow .icon{width: 25px;height: 25px;background:url('images/traffic-live.png') no-repeat;float:left;}
+.menuDialogLiveTraffic .hdflow .label{float:left; width: 50px;margin-top: 2px;font-weight:bold}
+.menuDialogLiveTraffic .hdflow .trafficColors{width:194px;height:25px;margin-top:2px;margin-left:4px;}
+.menuDialogLiveTraffic .hdflow .labelSlow{float:left;margin-right:5px}
+.menuDialogLiveTraffic .hdflow .labelFast{float: left;margin-left: 7px;}
+.menuDialogLiveTraffic .hdflow .colorsIcon{width: 110px; height: 25px; background:url('images/traffic-live-colors.png') no-repeat; float:left;}
+.menuDialogLiveTraffic .hdflow .colorsIcon2{width: 82px; height: 25px; background:url('images/traffic-live-colors.png') no-repeat; float:left;}
+.menuDialogLiveTraffic .affectations{width: 200px; height: 50px}
+.menuDialogLiveTraffic .affectations .label{float: left; font-weight: bold; height: 25px; margin-top: 2px; width: 68px;}
+.menuDialogLiveTraffic .affectations .icon{width: 25px; height: 25px; background:url('images/traffic-live.png') no-repeat 0px -24px; float:left;}
+.menuDialogLiveTraffic .affectations .worksIcon .icon{background-position: 0px -24px;}
+.menuDialogLiveTraffic .affectations .closedIcon .icon{background-position: 0px -49px;}
+.menuDialogLiveTraffic .affectations .obstructionIcon .icon{background-position: 0px -104px;}
+.menuDialogLiveTraffic .affectations .accidentIcon .icon{background-position: 0px -76px;}
+
+/*Pantallas pequeñas*/
+@media all and (max-width: 985px) {
+	.cercalia-bar-top .logisticsswicher { height: 38px; width: 38px; }
+	.cercalia-bar-top .logisticsswicher .ui-button-icon-primary { display: block; top: 8px; }
+	.cercalia-bar-top .logisticsswicher .ui-button-text { display: none; }
+	.cercalia-bar-top .logisticsswicher .ui-button-icon-secondary { display: none; }
+}
+
+/* 2.22. GasStations */
+.ui-dialog.gasStationsControl { padding: 0px; border-width: 0px; }
+.ui-dialog.gasStationsControl .ui-dialog-titlebar {display:none}
+.ui-dialog.gasStationsControl .ui-dialog-content { padding: 0; min-height: inherit !important; }
+.ui-dialog.gasStationsControl ul { margin:0; padding:0; border-width: 1px; }
+.ui-dialog.gasStationsControl ul li {width: 100%; margin:0; padding:0; border-width: 0px;text-align: left;}
+
+.cercalia-popup-content .gas-station-popup{font-size: 12px;margin-top: -8px; padding-bottom: 45px;}
+.cercalia-popup-content .gas-station-popup .address{height: auto;min-width: 220px;margin-top: 10px;font-size: 11px;margin-bottom: 15px;}
+.cercalia-popup-content .gas-station-popup .prices div{width: 100%;margin-top:5px}
+.cercalia-popup-content .gas-station-popup .prices span{display:block; float:left;}
+.cercalia-popup-content .gas-station-popup .prices span.text{margin-left:12px;margin-top:7px;width:130px}
+.cercalia-popup-content .gas-station-popup .prices br{clear:both}
+.cercalia-popup-content .gas-station-popup .prices .icon{ background:url('images/gas-stations-prices.png') no-repeat;width:28px;height:28px;}
+.cercalia-popup-content .gas-station-popup .prices .schedule{background-position: -112px 0px}
+.cercalia-popup-content .gas-station-popup .prices .gas95{background-position: 0px 0px}
+.cercalia-popup-content .gas-station-popup .prices .gas98{background-position: -27px 0px}
+.cercalia-popup-content .gas-station-popup .prices .diesel{background-position: -54px 0px}
+.cercalia-popup-content .gas-station-popup .prices .biodiesel{background-position: -81px 0px}
+.cercalia-popup-content .gas-station-popup .font{margin-top:15px;float:right;font-size:11px}
+
+
+/* 2.23 Isochrones */
+.ui-dialog .dialogIsochronesBox div{margin-top:10px}
+.ui-dialog .dialogIsochronesBox.ui-widget-content input{width:1px;padding:0;}
+.ui-dialog .dialogIsochronesBox .container-buttons{width:286px;text-align:center;}
+.ui-dialog .dialogIsochronesBox .container-buttons .ui-button-text {height: 15px;}
+.ui-dialog .dialogIsochronesBox.ui-widget-content label.ui-button{width:120px;height: 28px;padding-top: 8px;}
+.ui-dialog .dialogIsochronesBox.ui-widget-content label.text span{margin-left:20px;}
+.ui-dialog .dialogIsochronesBox.ui-widget-content span.icon{background-image: url(images/isocron_sprite_ffffff.png);background-repeat: no-repeat;position: absolute;width: 25px;height: 25px;top: 23px;z-index: 1;background-position: -180px;}
+.ui-dialog .dialogIsochronesBox.ui-widget-content span.simplified-icon{left: 42px;}
+.ui-dialog .dialogIsochronesBox.ui-widget-content span.detailed-icon{left: 164px;}
+.ui-dialog .dialogIsochronesBox.ui-widget-content .weight{width:140px;display: inline-block;margin-top:10px}
+.ui-dialog .dialogIsochronesBox.ui-widget-content .weight label{width:60px;}
+.ui-dialog .dialogIsochronesBox.ui-widget-content .weight span{width: 18px; height: 18px; display: inline-block;background-image: url(images/isocron_sprite_ffffff.png);background-repeat: no-repeat;}
+.ui-dialog .dialogIsochronesBox.ui-widget-content .weight .distance-icon span{background-position:-132px 0px;}
+.ui-dialog .dialogIsochronesBox.ui-widget-content .weight .time-icon span{background-position:-98px 0px;}
+.ui-dialog .dialogIsochronesBox .container-slider{margin-top: 23px;width: 280px;margin: 0 auto;padding-left: 6px;padding-top: 12px;height:38px;}
+.ui-dialog .dialogIsochronesBox .slider{width:224px;float:left;margin-top:10px}
+.ui-dialog .dialogIsochronesBox .slider div{margin-top: 0px;}
+.ui-dialog .dialogIsochronesBox .container-slider-value{float:right;}
+.ui-dialog .dialogIsochronesBox .container-slider-value span{width:44px;height:14px;display:block;font-style: oblique;}
+.ui-dialog .dialogIsochronesBox .container-button{margin-top: 2px;display: block;text-align:center;}
+.ui-dialog .dialogIsochronesBox .container-button select.inverse{width: 130px;display: inline-block;padding-top: 6px;margin-top: 5px;margin-right: 5px;}
+.ui-dialog .dialogIsochronesBox .container-button button{width:36px;height:36px;margin-left:5px;background-image:url('images/isocron_sprite_ffffff.png');background-repeat: no-repeat}
+.ui-dialog .dialogIsochronesBox .container-button button.marker{background-position: 0px 5px;}
+.ui-dialog .dialogIsochronesBox .container-button button.clean{background-position: -67px 5px;}
+.ui-dialog .dialogIsochronesBox .container-button button.save{background-position: -34px 5px;}
+
+
+/* 3. Widgets */
+.cercalia-clean { clear: both; }
+.cercalia-widget-geocoding-find, .cercalia-widget-reversegeocoding-find { float: right; }
+.cercalia-widget-geocoding .pcCandidates {position: absolute; top: 26px; left: 0px; background-color: #fff; border: 1px solid #ccc; border-radius: 3px; display: none}
+.cercalia-widget-geocoding .pcCandidates .candidate{padding: 8px 16px; cursor: pointer}
+.cercalia-widget-geocoding .pcCandidates li.ui-menu-item{min-width: 120px}
+.cercalia-widget-reversegeocoding-nearestaddress {margin-top: 7px;}
+.cercalia-widget-reversegeocoding-nearestaddress input{width: auto;position: relative;top: 3px;left: 3px;}
+
+/* 3.1. Widgets de Rutas */
+.cercalia-widget-routing { overflow: hidden; box-sizing: border-box; -moz-box-sizing: border-box; }
+.cercalia-widget-routing .cercalia-widget-routing-routingPane { height: 100%; overflow-x: hidden; overflow-y: auto; }
+.cercalia-widget-routing .cercalia-widget-routing-reportPane { height: 100%; overflow-x: hidden; overflow-y: auto; }
+.cercalia-widget-routing .cercalia-widget-routing-reportPane .cercalia-widget-routing-reportPane-new { float: right; margin: 5px 8px 0px 0px; }
+.cercalia-widget-routing .cercalia-widget-routing-reportPane .cercalia-widget-routing-reportPane-print { float: right; margin: 5px 10px 0 0; width:27px; height: 23px }
+.cercalia-widget-routing .cercalia-widget-routing-reportPane .cercalia-widget-routing-reportPane-print span{background:url('images/icons_routereport.png') no-repeat; height:25px; width: 0;margin-left: 1px;background-position: -0px 0px;}
+.cercalia-widget-routing .cercalia-widget-routing-reportPane .cercalia-widget-routing-reportPane-save { float: right; margin: 5px 10px 0 0; width:27px; height: 23px }
+.cercalia-widget-routing .cercalia-widget-routing-reportPane .cercalia-widget-routing-reportPane-save span{background:url('images/icons_routereport.png') no-repeat; height:25px; width: 0;margin-left: 1px;background-position: -21px 0px;}
+.cercalia-widget-routing .cercalia-widget-routing-find { float: right; margin-right: 10px; margin-top: 10px; }
+.cercalia-widget-routing-draggable { padding: 0px; margin: 0 0 10px; list-style: none; }
+.cercalia-widget-routing-stop { margin: 1px 0px; position:relative; cursor: url(images/drag-off.png), auto; background-color: white;}
+.cercalia-widget-routing-stop.cercalia-widget-routing-dragging { cursor: url(images/drag-on.png), auto; }
+.cercalia-widget-routing-hr { height: 1px; background: white; } 
+.cercalia-widget-routing-hr-top { width: 100%; border-top: 1px dashed #CBCBCB; }
+.cercalia-widget-routing-hr-bottom { clear:both; width: 100%; border-bottom: 1px dashed #CBCBCB; }
+.cercalia-widget-routing-stop .cercalia-widget-routing-icon { float: left; padding: 15px 8px 0 8px; }
+.cercalia-widget-routing-stop .cercalia-widget-routing-icon-close { display: none; position: absolute; right: 5px; top: 25px; cursor: pointer; height: 12px; width: 12px; padding: 5px; }
+.cercalia-widget-routing-stop .cercalia-widget-routing-icon-close .cercalia-icon-close { display: none; }
+.cercalia-widget-routing-stop .cercalia-widget-routing-autocomplete { float: left; padding: 5px 0 0 0; width: 75%;}
+.cercalia-widget-routing-stop .cercalia-widget-routing-clean { clear: both; }
+.cercalia-widget-routing-revert { bottom: -14px; position: absolute; right: 0; z-index: 10; cursor:pointer; }
+.cercalia-widget-routing-controls .cercalia-widget-routing-control { padding: 5px 15px; }
+.cercalia-widget-routing-controls .cercalia-widget-routing-control .cercalia-widget-routing-control-text { padding: 0 20px; position: relative; }
+.cercalia-widget-routing-controls .cercalia-widget-routing-control .cercalia-widget-routing-control-text .cercalia-widget-routing-control-first-icon { left: 0; position: absolute; top: -2px; }
+.cercalia-widget-routing-controls .cercalia-widget-routing-control .cercalia-widget-routing-control-text .cercalia-widget-routing-control-second-icon { right: 0; position: absolute; top: -2px; }
+.cercalia-widget-routing-controls .cercalia-widget-routing-control-logistics { width: auto; position: absolute; right: -10px; top: -2px; }
+.cercalia-widget-routing-control-logistics .cercalia-widget-routing-logistics-optionRoute { }
+
+/* Panel report modo logistics */
+.cercalia-widget-routing-reportPane-logistics { }
+.cercalia-widget-routing-reportPane-logistics .cercalia-widget-routing-reportPane-logisticsText { display: block !important;  display: block !important; float: left; padding: 10px 0px 0px 11px; font-size: 13px; font-weight: bold; }
+.cercalia-widget-routing-reportPane-normal .cercalia-widget-routing-reportPane-normalText { display: block !important;  display: block !important; float: left; padding: 10px 0px 0px 11px; font-size: 13px; font-weight: bold; }
+
+/* - Opciones de rutas */
+.cercalia-widget-routing-control .cercalia-widget-routing-control-optionsRoute { height: 100%; margin-top: 8px; display: none; padding: 15px; }
+.cercalia-widget-routing-control .cercalia-widget-routing-control-optionsRoute .cercalia-widget-routing-control-optionRoute { margin-bottom: 5px; }
+.cercalia-widget-routing-control .cercalia-widget-routing-control-optionsRoute .cercalia-widget-routing-control-optionRoute input { width: auto; position: relative; top: 2px; }
+.cercalia-widget-routing-control .cercalia-widget-routing-control-optionsRoute .cercalia-widget-routing-control-optionRoute-type span { margin-right: 8px; }
+.cercalia-widget-routing-control .cercalia-widget-routing-control-optionsRoute .cercalia-widget-routing-logistics-optionRoute { position: relative; margin-bottom: 2px; }
+.cercalia-widget-routing-control .cercalia-widget-routing-control-optionsRoute .cercalia-widget-routing-logistics-optionRoute .cercalia-logistics-check { width: auto;  }
+.cercalia-widget-routing-control .cercalia-widget-routing-control-optionsRoute .cercalia-widget-routing-logistics-optionRoute .cercalia-logistics-icon { position: absolute; top: -2px; left: 23px; }
+.cercalia-widget-routing-control .cercalia-widget-routing-control-optionsRoute .cercalia-widget-routing-logistics-optionRoute .cercalia-logistics-text { position: absolute; top: 3px; left: 50px; }
+.cercalia-widget-routing-control .cercalia-widget-routing-control-optionsRoute .cercalia-widget-routing-logistics-optionRoute .cercalia-logistics-text-noblank { left: 25px; }
+.cercalia-widget-routing-control .cercalia-widget-routing-control-optionsRoute .cercalia-widget-routing-logistics-optionRoute .cercalia-logistics-value { width: 50px; position: absolute; right: 35px; padding: 2px 5px; top: 0px; }
+.cercalia-widget-routing-control .cercalia-widget-routing-control-optionsRoute .cercalia-widget-routing-logistics-optionRoute .cercalia-logistics-units { position: absolute; right: 0px; top: 3px; width: 30px; text-align: center; }
+
+/* 3.2. Widget de Overlay */
+.cercalia-widget-overlay-dialog .cercalia-widget-overlay-dialog-content { position: relative; overflow: hidden; }
+.cercalia-widget-overlay-dialog .cercalia-widget-overlay-dialog-content .cercalia-loader { position: absolute; top: 50%; left: 50%;  margin-top: -34px; margin-left: -20px;}
+.cercalia-widget-overlay-dialog .ui-dialog-titlebar { display: none; }
+.cercalia-widget-overlay-dialog .cercalia-widget-overlay-dialog-text { margin-top: 60px; text-align: center; font-style: italic;}
+
+/* 3.3. Widget de PoiList */
+.cercalia-widget-poilist .cercalia-widget-poilist-menu { margin-top: 10px; margin-bottom: 10px; }
+.cercalia-widget-poilist .cercalia-widget-poilist-item-content { padding: 0; }
+.cercalia-widget-poilist .cercalia-widget-poilist-submenu { list-style: none; padding: 0; margin: 0; background-color: #f0f0f0; }
+.cercalia-widget-poilist .cercalia-widget-poilist-menu-item { border-top: none; border-left: none; border-right: none; border-bottom: 1px solid #AAAAAA; position: relative; padding: 5px 0; }
+.cercalia-widget-poilist .cercalia-widget-poilist-menu-item:last-child { border: none; }
+.cercalia-widget-poilist .cercalia-widget-poilist-menu-item a { padding-left: 50px; line-height: 20px; text-decoration: none; }
+.cercalia-widget-poilist .cercalia-widget-poilist-menu-item .cercalia-widget-poilist-itemImg-left { position: absolute; left: 8px; top: 7px; }
+.cercalia-widget-poilist .cercalia-widget-poilist-menu-item .cercalia-widget-poilist-itemImg-right { position: absolute; left: auto; top: 7px; right: 10px; }
+.cercalia-widget-poilist .cercalia-widget-poilist-menu-item .cercalia-widget-poilist-menu-img { position: absolute; left: 30px; top: 7px; }
+.cercalia-widget-poilist-uncheck { margin-left: 12px; }
+
+/* 3.4. Widget de PoiMap */
+
+/* 3.5. Widget de PoiProximity */
+.cercalia-widget-poiproximity { overflow-y: auto; }
+.cercalia-widget-poiproximity .cercalia-widget-poiproximity-type { margin-bottom: 10px; }
+.cercalia-widget-poiproximity .cercalia-widget-poiproximity-radio { display: inline-block; position: absolute; top: 2px; left: 0; }
+.cercalia-widget-poiproximity .cercalia-widget-poiproximity-type-text { display: inline-block; margin-right: 20px; padding-left: 22px; padding-top:4px; position: relative; cursor: pointer; }
+.cercalia-widget-poiproximity .cercalia-widget-geocodingsuggest { padding: 5px; position: relative; }
+.cercalia-widget-poiproximity .cercalia-widget-geocodingsuggest .cercalia-widget-poiproximity-suggest-overlay { position: absolute; }
+.cercalia-widget-poiproximity .cercalia-widget-poilist {margin: 2px 0 10px; }
+.cercalia-widget-poiproximity .cercalia-widget-poiproximity-optionsContainer { margin: 10px 0; padding: 20px 30px 30px; }
+.cercalia-widget-poiproximity .ui-spinner { margin-top: 5px; margin-bottom: 15px; }
+.cercalia-widget-poiproximity .cercalia-widget-poiproximity-spinner { margin: 2px 22px 2px 4px; padding: 2px; }
+.cercalia-widget-poiproximity .cercalia-widget-poiproximity-slider { margin-top: 10px; margin-bottom: 15px; }
+.cercalia-widget-poiproximity .cercalia-widget-poiproximity-slider-min { left: -16px; position: absolute; top: 16px; font-style: italic; font-size: 11px;}
+.cercalia-widget-poiproximity .cercalia-widget-poiproximity-slider-max { right: -16px; position: absolute; top: 16px; font-style: italic; font-size: 11px; } 
+.cercalia-widget-poiproximity .cercalia-widget-poiproximity-find {float: right;}
+.cercalia-widget-poiproximity-result { display: none; }
+.cercalia-widget-poiproximity-result-list { list-style: none outside none; padding-left: 0; }
+.cercalia-widget-poiproximity-result-list-item { padding: 5px 5px 5px 25px; position: relative; }
+.cercalia-widget-poiproximity-result-list-item span { left: 2px; position: absolute; top: 10px; }
+
+
+/* 3.6. Widget de PoiSuggest */
+.cercalia-widget-poisuggest {}
+.cercalia-widget-poisuggest .cercalia-widget-poilist { margin: 5px 0; }
+.cercalia-widget-poisuggest-find { float: right; }
+
+/* 3.6. Widget de GeocodingSuggest */
+.cercalia-widget-geocodingsuggest-options { clear: both; position: relative; }
+.cercalia-widget-geocodingsuggest-options .cercalia-widget-geocodingsuggest-control-text { padding: 0 20px; position: relative; }
+.cercalia-widget-geocodingsuggest-options .cercalia-widget-geocodingsuggest-control-text .cercalia-widget-geocodingsuggest-control-first-icon { left: 0; position: absolute; top: -2px; }
+.cercalia-widget-geocodingsuggest-options .cercalia-widget-geocodingsuggest-control-text .cercalia-widget-geocodingsuggest-control-second-icon { right: 0; position: absolute; top: -2px; }
+
+.cercalia-widget-geocodingsuggest-options .cercalia-widget-geocodingsuggest-options { height: 100%; margin-top: 8px; display: block; padding: 15px; }
+.cercalia-widget-geocodingsuggest-options .cercalia-widget-geocodingsuggest-options .cercalia-widget-geocodingsuggest-option { margin-bottom: 5px; }
+.cercalia-widget-geocodingsuggest-options .cercalia-widget-geocodingsuggest-options .cercalia-widget-geocodingsuggest-option input { width: auto; position: relative; top: 2px; }
+.cercalia-widget-geocodingsuggest-options .cercalia-widget-geocodingsuggest-options .cercalia-widget-geocodingsuggest-option-type span { margin-right: 8px; }
+
+
+/* 3.7. Widget de MainMenu */
+
+/* ESTRUCTURA BÀSICA (LAYOUT) */
+.cercalia-widget-mainmenu-center {}
+.cercalia-widget-mainmenu-west { background-color: #ffffff; -webkit-box-shadow: 5px 0px 5px 0px rgba(50, 50, 50, 0.65); -moz-box-shadow: 5px 0px 5px 0px rgba(50, 50, 50, 0.65); box-shadow: 5px 0px 5px 0px rgba(50, 50, 50, 0.65); }
+.cercalia-widget-mainmenu-west .closeLayout { background-color: #FFFFFF; border-radius: 0 4px 4px 0; cursor: pointer; padding: 5px 0; position: absolute; right: -14px; top: 50%; background-color: #ffffff; -webkit-box-shadow: 5px 0px 5px 0px rgba(50, 50, 50, 0.65); -moz-box-shadow: 5px 0px 5px 0px rgba(50, 50, 50, 0.65); box-shadow: 5px 0px 5px 0px rgba(50, 50, 50, 0.65); }
+.cercalia-widget-mainmenu-east { background-color: #ffffff; -webkit-box-shadow: -5px 0px 5px 0px rgba(50, 50, 50, 0.65); -moz-box-shadow: -5px 0px 5px 0px rgba(50, 50, 50, 0.65); box-shadow: -5px 0px 5px 0px rgba(50, 50, 50, 0.65); }
+.cercalia-widget-mainmenu-east .closeLayout { background-color: #FFFFFF; border-radius: 4px 0 0 4px; cursor: pointer; padding: 5px 0; position: absolute; left: -14px; top: 50%; background-color: #ffffff; -webkit-box-shadow: -5px 0px 5px 0px rgba(50, 50, 50, 0.65); -moz-box-shadow: -5px 0px 5px 0px rgba(50, 50, 50, 0.65); box-shadow: -5px 0px 5px 0px rgba(50, 50, 50, 0.65); }
+
+/* CENTRE (MAPA) */
+.cercalia-widget-mainmenu-map { height: 100%; width: 100%; }
+
+/* MENÚ */
+.cercalia-widget-mainmenu-tabs { height: 100%; padding: 0px; }
+.cercalia-widget-mainmenu-tabs.ui-tabs { border: none; background: none; padding: 0px; } /* Quitamos header de los tabs del menú */
+.cercalia-widget-mainmenu-tabs.ui-tabs .ui-tabs-nav { border-width: 0; border-radius: 0px; background: none; padding: 0px; }
+.cercalia-widget-mainmenu-tabs.ui-tabs .ui-tabs-nav li,
+.cercalia-widget-mainmenu-tabs.ui-tabs .ui-tabs-nav li.ui-tabs-active
+.cercalia-widget-mainmenu-tabs.ui-tabs .ui-tabs-nav li.ui-state-hover{ border-width: 1px; border-radius: 0; height: 55px; margin: 0; padding: 8px; width: 94px; font-weight: bold; }
+.cercalia-widget-mainmenu-tabs.ui-tabs .ui-tabs-nav li.closed{width:100%; padding:0px; height: auto;box-sizing: border-box;}
+.cercalia-widget-mainmenu-tabs.ui-tabs .ui-tabs-nav li.closed a{margin-top:20px;margin-bottom:20px}
+.cercalia-widget-mainmenu-tabs.ui-tabs .ui-tabs-nav .ui-state-default a { height: 100%; text-align: center; width: 100%; padding: 0px; white-space: pre-line; }
+.cercalia-widget-mainmenu-tabs.ui-tabs .ui-tabs-nav .ui-state-default .ui-icon { margin: -5px auto 0px; }
+
+.cercalia-widget-mainmenu-tabs .cercalia-widget-mainmenu-tabs-no { height: 0px; width: 0px; display: none; }
+
+/*TIPO DE BUSQUEDA (TAB 1) */
+.cercalia-widget-mainmenu-tabs .cercalia-widget-mainmenu-contentTab-find { padding: 1em 1.4em; }
+.cercalia-widget-mainmenu-tabs .cercalia-widget-mainmenu-contentTab-find .cercalia-widget-mainmenu-contentTab-find-options { display: none; position: relative;}
+.cercalia-widget-mainmenu-tabs .cercalia-widget-mainmenu-contentTab-find .cercalia-widget-mainmenu-contentTab-findType { margin: 10px 10px 15px; }
+.cercalia-widget-mainmenu-tabs .cercalia-widget-mainmenu-contentTab-find .cercalia-widget-mainmenu-contentTab-findType .ui-button { padding: 2px; font-weight: bold; margin: 0; }
+
+/*ROUTING (TAB 2) */
+.cercalia-widget-mainmenu-tabs .cercalia-widget-mainmenu-contentTab-routing { padding: 5px 0px; }
+
+/*ROUTING (TAB 3) */
+.cercalia-widget-mainmenu-tabs .cercalia-widget-mainmenu-contentTab-poi { padding: 1em 1.4em; }
+.cercalia-widget-mainmenu-tabs .cercalia-widget-mainmenu-contentTab-poi .cercalia-widget-mainmenu-contentTab-poi-options { display: none; }
+.cercalia-widget-mainmenu-tabs .cercalia-widget-mainmenu-contentTab-poi .cercalia-widget-mainmenu-contentTab-poiType { margin: 10px 0 15px; }
+.cercalia-widget-mainmenu-tabs .cercalia-widget-mainmenu-contentTab-poi .cercalia-widget-mainmenu-contentTab-poiType .ui-button { padding: 2px; font-weight: bold; margin: 0; }
+
+
+/* 3.8. Widget de Routing Report */
+.cercalia-widget-routingreport { clear: both; }
+
+.cercalia-widget-routingreport .cercalia-widget-routingreport-steps { padding: 10px; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-steps .cercalia-widget-routingreport-step { position: relative; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-step .cercalia-widget-routingreport-step-img { margin-right: 5px; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-step .cercalia-widget-routingreport-step-img-letter { font-weight: bold; left: 1em; position: absolute; top: 0.6em; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-step .cercalia-widget-routingreport-step-name { position: absolute; top: 8px; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-step .cercalia-widget-routingreport-step-zoom { float: right; position: relative; top: 7px; cursor: pointer; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-step .cercalia-widget-routingreport-step-zoom span { float: left; position: absolute; left: -15px; top: 1px; }
+
+.cercalia-widget-routingreport .cercalia-widget-routingreport-resume { padding: 10px; background-color: #dfdfdf; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-resume .cercalia-widget-routingreport-resume-title { margin: 0 0 10px; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-resume .cercalia-widget-routingreport-resume-value { float: right; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-resume .cercalia-widget-routingreport-resume-subkey { margin-left: 15px; }
+
+.cercalia-widget-routingreport .cercalia-widget-routingreport-directions { padding: 10px; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-directions-step { border-bottom: 1px dashed gray; clear: both; background: url("images/report-line-blue.png") repeat-y #FFFFFF; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-directions-step .cercalia-widget-routingreport-directions-stepNum { float: left; margin: 5px 10px 0; position: relative; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-directions-step .cercalia-widget-routingreport-directions-stepNum span { font-weight: bold; position: absolute; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-directions-step .cercalia-widget-routingreport-directions-stepIcon { float: left; margin: 10px 10px 0 0; }
+.cercalia-widget-routingreport .cercalia-widget-routingreport-directions-step .cercalia-widget-routingreport-directions-stepDesc { padding-top: 10px; }
+.cercalia-widget-routingreport-directions-stepDesc .cercalia-widget-routingreport-directions-stepDesc-text { padding: 0px 0 15px 82px; }
+.cercalia-widget-routingreport-directions-stepDesc .cercalia-widget-routingreport-directions-stepDesc-timedist { padding: 10px 0 20px 82px; display: inline-block; }
+/*
+.cercalia-widget-routingreport-directions-stepDesc .cercalia-widget-routingreport-directions-stepDesc-options { display: inline-block; float: right; margin-top: 5px; }
+.cercalia-widget-routingreport-directions-stepDesc .cercalia-widget-routingreport-directions-stepDesc-options-menu { position: absolute; width: 160px; }
+.cercalia-widget-routingreport-directions-stepDesc .cercalia-widget-routingreport-directions-stepDesc-options-menu button { width: 100%; text-align: left; }
+.cercalia-widget-routingreport-directions-stepDesc .cercalia-widget-routingreport-directions-stepDesc-options-menu button .ui-button-icon-primary { left: 4px; top: 10px; }
+*/
+.cercalia-widget-routingreport-directions-stepDesc .cercalia-widget-routingreport-directions-stepDesc-options { float: right; position: static; border: none; margin-top: 8px; }
+.cercalia-widget-routingreport-directions-stepDesc .cercalia-widget-routingreport-directions-stepDesc-options li { list-style-image: none !important; }
+.cercalia-widget-routingreport-directions-stepDesc .cercalia-widget-routingreport-directions-stepDesc-options a { border-radius: 0px; margin: 0 !important; height: 18px; padding-top: 4px; }
+.cercalia-widget-routingreport-directions-stepDesc .cercalia-widget-routingreport-directions-stepDesc-options .cercalia-report { left: 6px; top: 4px; }
+.cercalia-widget-routingreport-directions-stepDesc .cercalia-widget-routingreport-directions-stepDesc-options .cercalia-report-gear { left: 6px; top: 6px; }
+.cercalia-widget-routingreport-directions-stepDesc .cercalia-widget-routingreport-directions-stepDesc-options .ui-submenu { border: none; background: none; width: 135px; }
+.cercalia-widget-routingreport .btn-print{background-image: url("images/routereport-print-icon.png"); background-position: 8px 5px; background-repeat:no-repeat; font-weight: bold; margin: 5px 0 10px; padding-left: 32px; width: 98px;}
+
+.cercalia-popup-openlrInfo { color: #5A657A; font-family: Tahoma,Verdana; font-size: 11px }
+.cercalia-popup-openlrClose { float:right; width: 8px; height: 8px; display: block; margin-right: 30px; margin-top: 5px; cursor: pointer }
+.cercalia-popup-openlrTop { background: url('images/tooltip-top.png') no-repeat; height: 10px; width: 169px; }
+.cercalia-popup-openlrMiddle { background: url('images/tooltip-middle.png') repeat-y; width: 169px; padding: 5px; padding-bottom: 10px; padding-left: 13px; }
+.cercalia-popup-openlrBottom { background: url('images/tooltip-bottom.png') no-repeat; height: 29px; width: 169px; }
+
+.ui-menu .ui-menu-item.cercalia-suggest-item a { padding-left: 26px; line-height: 2; position: relative; }
+
+.deleteicon { position: relative;}
+.deleteicon span.icon {position: absolute;display: block;top: 8px;right: 6px;width: 11px;height: 11px;background: url('../../img/delete.png') 0 0px;cursor: pointer;}
+.deleteicon span.icon:hover {background: url('../../img/delete.png') 0 11px;}
+.deleteicon input {padding-right: 16px;}

@@ -1,0 +1,327 @@
+#inmociudadzonas, #inmotipos {
+    max-width: 280px;
+}
+
+#slider-buscador {
+    display: flex;
+    justify-content: center;
+    padding: 10px 15px;
+    margin-right: 0;
+    margin-left: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    font-size: 14px;
+    color: var(--colorTextos2);
+    transition: 0.3s;
+}
+
+#slider-buscador:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+#slider-buscador > div {
+    margin: 0 5px;
+}
+
+#slider-buscador .custom-select,
+#slider-buscador .custom-select-html,
+#slider-buscador .bloque-input {
+    width: 170px;
+}
+
+#slider-buscador .componentes-v3,
+#slider-buscador .componentes-v3 .custom-select {
+    min-width: 270px;
+}
+
+#slider-buscador .bloque-input,
+#slider-buscador .bloque-checkbox {
+    display: flex;
+    align-items: center;
+}
+
+#slider-buscador .bloque-checkbox {
+    padding-top: 3px;
+}
+
+#slider-buscador .bloque-checkbox span,
+#slider-buscador .bloque-checkbox label {
+    white-space: nowrap;
+    padding: 5px;
+}
+
+#slider-buscador .bloque-input input,
+#slider-buscador .buttons button {
+    width: 100%;
+    font-size: 14px;
+}
+
+#slider-buscador .buttons button {
+    min-width: 90px;
+}
+
+#slider-buscador .buscarRapido,
+#buscAvanzado-buscador .buscarAvanzado {
+    background-color: var(--background1-78);
+    color: var(--color1);
+}
+
+#slider-buscador .slider-buscador-precio {
+    min-width: 130px;
+}
+
+#slider-buscador .slider-buscador-precio span {
+    font-weight: bolder;
+}
+
+#slider-buscador .slider-buscador-ref {
+    min-width: 80px;
+}
+
+#slider-bloque-buscador .buttons {
+    display: flex;
+}
+
+#slider-bloque-buscador .custom-select select,#slider-bloque-buscador div,#slider-bloque-buscador input{
+    font-weight:bold !important;
+    color: rgba(60, 63, 65, 0.98) !important;
+    font-family: Muli, helvetica, arial, verdana !important;
+}
+#slider-bloque-buscador .custom-select select{
+}
+
+#slider-bloque-buscador input::-webkit-input-placeholder {
+    color: rgba(60, 63, 65, 0.98) !important;
+}
+#slider-bloque-buscador input::-moz-placeholder {
+    color: rgba(60, 63, 65, 0.98) !important;
+}
+#slider-bloque-buscador input:-ms-input-placeholder {
+    color: rgba(60, 63, 65, 0.98) !important;
+}
+#slider-bloque-buscador input:-moz-placeholder {
+    color: rgba(60, 63, 65, 0.98) !important;
+}
+
+#slider-bloque-buscador label{
+    color:#fff;
+}
+
+#slider-bloque-buscador  #slider-buscador #limciudad{
+    padding-top:4px;
+}
+
+#slider-buscador .bloque-checkbox{
+    min-width:90px;
+}
+
+
+
+#slider-bloque-buscador #slider-buscador-oculto{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 51;
+    position: absolute;
+    top: 75%;
+}
+
+#slider-bloque-buscador #buscador-input-oculto{
+    width: 50%;
+    height: 50px;
+    background-color: #6767679e !important;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    border-bottom: 2px solid var(--background1) !important;
+    cursor: text;
+    color: white !important;
+    font-weight: normal !important;
+    min-width:250px;
+}
+
+#slider-bloque-buscador #buscador-lupa-oculto{
+    height: 50px;
+    width: 51px;
+    margin-left: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--background2-78) !important;
+    border-radius: 5px;
+    padding: 1px;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--color2) !important;
+}
+
+#slider-buscador .grupoTipoZona {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.buscadorRapido .cajaGrupoTiposZonas {
+    box-sizing: border-box;
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 5px 2px;
+    background-color: #fff;
+    cursor: initial;
+    z-index:100;
+}
+
+#cabecera-buscador > div {
+    max-height: 30px !important;
+}
+
+#cabecera-buscador .componentes-v3 .custom-select,
+#slider-bloque-buscador #slider-buscador .componentes-v3 .custom-select {
+    background-color: transparent !important;
+}
+
+.buscadorRapido .componentes-v3 {
+    max-width: 180px !important;
+}
+
+#slider-buscador > div {
+    max-height: 30px !important;
+}
+
+
+#inmotipos .grupoTipoZona {
+    height: 35px;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+#inmotipos * {
+    font-size: 12px;
+}
+
+@media (min-width: 1400px) {
+
+    #slider-bloque-buscador.slider-bloque-buscador-2  #slider-buscador label[for=limprov],#slider-bloque-buscador.slider-bloque-buscador-2  #slider-buscador label[for=limciudad]{
+        width:135px;
+        max-width: 135px;
+    }
+}
+
+
+@media(min-width: 1399px){
+    #slider-bloque-buscador.slider-bloque-buscador-2  #slider-buscador > div:not(.bloque-checkbox){
+        height:30px;
+    }
+}
+
+
+@media (max-width: 1399px) {
+
+    #slider-buscador {
+        padding: 5px 2px;
+    }
+    #slider-buscador > div {
+        margin: 0 3px;
+        min-height: 30px;
+    }
+    #slider-buscador select{
+        min-height:30px;
+    }
+    #slider-buscador .bloque-checkbox{
+        padding-top:0px;
+    }
+    .bloque-input.slider-buscador-precio {
+        max-width: 80px;
+    }
+
+}
+
+@media (max-width: 1199px) {
+
+    #slider-bloque-buscador.slider-bloque-buscador-2 {
+        left: 100px;
+        transform: inherit;
+    }
+
+    #slider-buscador {
+        flex-direction: column;
+    }
+
+    #slider-buscador .componentes-v3,
+    #slider-buscador .componentes-v3 .custom-select {
+        max-width: initial !important;
+        width: 100%;
+    }
+
+    div#slider-buscador > * {
+        min-width: 100% !important;
+
+    }
+
+    .slider-bloque-buscador-2 div#slider-buscador div:not(.buscador-areas__desplegable):not(.buscador-areas__contenido-desplegable):not(.buscador-areas__contenedor-listado):not(.contenedor-hijos):not(.opcion__contenedor-info) {
+        margin-top: 10px;
+        height: 40px;
+        margin-left: 0px;
+        margin-right: 0px;
+    }
+
+    .slider-bloque-buscador-2 div#slider-buscador div.buscador-areas {
+        margin: 0;
+    }
+    .slider-bloque-buscador-2 div#slider-buscador input {
+        max-height: 40px;
+    }
+
+    #slider-buscador .custom-select {
+        width: 100%;
+    }
+
+    .bloque-input.slider-buscador-precio {
+        max-width: inherit;
+    }
+
+    #slider-buscador {
+        padding: 5px 15px 10px;
+    }
+
+    #slider-buscador #inmotipos,#slider-buscador #limprov,#slider-buscador #inmociudadzonas{
+        max-width:inherit;
+    }
+
+    #slider-bloque-buscador #slider-buscador-oculto {
+        width: calc(100vw - 130px);
+    }
+
+    .componentes-v3 .buscador-areas__desplegable {
+        max-width: 100%;
+    }
+
+}
+
+
+@media (max-width: 900px)
+{
+
+    #slider-bloque-buscador {
+        width: 80%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    #slider-bloque-buscador.slider-bloque-buscador-2{
+        width: 70%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    div#slider-buscador > * {
+        margin-bottom: 15px !important;
+    }
+
+    #slider-buscador {
+        padding: 15px 10px !important;
+    }
+
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- saved from url=(0106)https://procesos.apinmo.com/externo/googleplano.php?individual=si&coordenadas=28.45953,-16.304039999999986 -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <style type="text/css">
+        html, body, #map {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+    <title>Mapa</title>
+
+    <script type="text/javascript" src="./cercalia.js.descarga"></script><link rel="stylesheet" type="text/css" href="./jquery-ui-1.10.4.min.css"><link rel="stylesheet" type="text/css" href="./jquery-ui-1.10.4.cercalia.css"><link rel="stylesheet" type="text/css" href="./ol.css">
+
+    <script type="text/javascript">
+        var map, suggestGeocoding = null, listMarkers = [];
+        window.onload = function () {
+
+            var arrayMarkers = [];
+
+            var punteroPrincipal = new cercalia.Marker({
+                position: new cercalia.LonLat(-16.304039999999986, 28.45953),
+                draggable: false
+            });
+
+            map = new cercalia.Map({
+                target: 'map',
+                controls: [cercalia.MapControls.Zoom],
+                rightClickMenu: false,
+                center: new cercalia.LonLat(-16.304039999999986, 28.45953),
+                zoom: 17
+            });
+
+            arrayMarkers.push(punteroPrincipal);
+
+            //A�adimos markers al mapa
+            map.addMarkers(arrayMarkers);
+
+            //document.getElementsByClassName("cercalia-control-zoom-mobile")[0].style.display="none";
+            // document.querySelectorAll("[class^=cercalia-control-zoom]")[0].style.display="none";
+        }
+
+    </script>
+</head>
+<body marginwidth="0" marginheight="0">
+<div id="map" style="position: relative;"><div class="cercaliaMap" style="position: relative; overflow: hidden; width: 100%; height: 100%; touch-action: none;"><canvas class="ol-unselectable" style="width: 100%; height: 100%;" width="405" height="200"></canvas><div class="ol-overlaycontainer"></div><div class="ol-overlaycontainer-stopevent"><div class="ol-overlay-container" style="position: absolute; left: 23948px; top: 304581px;"><div id="div_wrap_label_CercaliaLabel_id_17516319132001578292799" class="cercalia-lightlabel" style="right: 0px; bottom: 8px; display: none;">  <div id="CercaliaLabel_id_17516319132001578292799" class="cercalia-text-label" style="">Arrastra para cambiar la ruta</div> </div></div><div class="cercalia-control-zoom ol-unselectable" style="top: 5px; left: 24px;"><a href="https://procesos.apinmo.com/externo/googleplano.php?individual=si&amp;coordenadas=28.45953,-16.304039999999986#ZoomIn" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only" role="button" aria-disabled="false" title=""><span class="ui-button-icon-primary ui-icon cercalia-icon-zoomin"></span><span class="ui-button-text"></span></a><a href="https://procesos.apinmo.com/externo/googleplano.php?individual=si&amp;coordenadas=28.45953,-16.304039999999986#ZoomOut" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only" role="button" aria-disabled="false" title=""><span class="ui-button-icon-primary ui-icon cercalia-icon-zoomout"></span><span class="ui-button-text"></span></a></div></div><div class="mapLogo"><span style="font-size:11px;font-family:Arial,sans-serif;background:#eee;padding:2px 6px;border-radius:3px;">Cercalia - Data: TomTom - 2025</span></div></div></div><div class="cercalia-widget cercalia-widget-overlay ui-widget-overlay" style="display: none;"></div>
+
+<div class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-front cercalia-widget cercalia-widget-overlay cercalia-widget-overlay-dialog cercalia-widget-shadow" tabindex="-1" role="dialog" aria-describedby="ui-id-1" aria-labelledby="ui-id-2" style="display: none;"><div class="ui-dialog-titlebar ui-widget-header ui-corner-all ui-helper-clearfix"><span id="ui-id-2" class="ui-dialog-title">&nbsp;</span><button type="button" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only ui-dialog-titlebar-close" role="button" aria-disabled="false" title=""><span class="ui-button-icon-primary ui-icon ui-icon-closethick"></span><span class="ui-button-text"></span></button></div><div class="cercalia-widget-overlay-dialog-content ui-dialog-content ui-widget-content" id="ui-id-1"><span class="ui-icon cercalia-icon cercalia-loader"></span><p class="cercalia-widget-overlay-dialog-text">Cargando...</p></div></div></body></html>
